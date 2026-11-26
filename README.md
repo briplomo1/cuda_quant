@@ -14,10 +14,13 @@ Release build for timing. Copy only `data/layer*.bin` to the server.
 
 | Path | What |
 |---|---|
-| `cuda/calib.cu` | P1: Algorithm 1 in CUDA |
-| `mpi/calib_mpi.cpp` | P2: Algorithm 1 in MPI |
-| `common/calib_common.h` | Shared by P1 and P2: file reading and the one-thread version of every step |
-| `cuda/gptq.cu` | Algorithm 2 (in progress) |
+| `common/calib_common.h` | Algorithm 1, shared by P1 and P2: file reading and the one-thread version of every step |
+| `cuda/calib_kernels.cuh` | P1: Algorithm 1 in CUDA, the kernels and one launch function per step |
+| `mpi/calib_mpi.h` | P2: Algorithm 1 in MPI, the data split and one function per step |
+| `cuda/gptq_kernels.cuh` | Algorithm 2 kernels (in progress) |
+| `bench/bench.h` | The timing method every benchmark uses: 20 runs after a warm-up, caches flushed, median |
+| `bench/calib_gpu.cu`, `bench/calib_cpu.cpp` | The `calib` program: times P1's steps against the one-thread baseline and checks every result |
+| `bench/calib_mpi.cpp` | The `calib_mpi` program: times P2's steps between barriers |
 | `scripts/run_experiments.sh` | Every Algorithm 1 experiment, on the server; logs to `results/raw` |
 | `scripts/summarize.py` | Logs to `results/summary.md`, `results/plots` and `results/thresholds` |
 | `scripts/eval_accuracy.ps1` | Accuracy for each thresholds file, locally |

@@ -360,6 +360,11 @@ if (m > 0)
 
 ### Timing for the report
 
+Same method as Algorithm 1 for every program, GPU, CPU and MPI alike: 20 timed runs
+(`TIMED_RUNS` in `common/calib_common.h`) after one warm-up, caches flushed before each
+run (`cudaMemset` of twice the L2 on the GPU, `flush_cpu_caches` on the CPU), and the
+median reported (`median()`). Each configuration is launched 3 times and each time's
+median across launches is reported, because an occasional launch is slow in all its runs.
 CUDA events around each phase, the same way as P1:
 
 | Phase | Kind |
@@ -469,7 +474,8 @@ another reason to also run larger shapes.
 | Sweep + GEMMs | Computation |
 | Gather | Communication |
 
-Same method as P2: barrier, `MPI_Wtime`, slowest rank per phase.
+Same method as P2: barrier, `MPI_Wtime`, slowest rank per phase, median of 20 runs
+after a warm-up with caches flushed before each, median of 3 launches.
 
 ### Time model
 
@@ -514,6 +520,11 @@ the speedup at `1 / (serial share)`. Expect P4 to flatten earlier than P2.
 
 Same approach as Algorithm 1: build the simple version first and check every faster
 version against it.
+
+Keep the algorithm and the benchmark apart, as in Algorithm 1: the algorithm goes in
+`common/gptq_common.h` (CPU), `cuda/gptq_kernels.cuh` (P3) and `mpi/gptq_mpi.h` (P4), with
+one function per step and no timing; the timing, cache flushes and checks go in `bench/`,
+which calls those steps with `bench/bench.h`'s method.
 
 1. **CPU version first,** in `common/gptq_common.h` like `calib_common.h`: im2col,
    Hessian, dead inputs and damping, factorization (a plain Cholesky is fine at these

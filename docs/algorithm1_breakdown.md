@@ -28,7 +28,7 @@ The examples below use layer 01: 512 images x 16 x 32 x 32 = 8,388,608 values.
 - **`x` is one flat array** of `n` floats. Calibration treats every value the same,
   so the file's images x channels x height x width shape doesn't matter, and every
   kernel indexes `x` with a single `i`. No pitched or 3D allocations are needed.
-- **Host memory is pinned by default.** `calib.cu` pins the `std::vector` in place
+- **Host memory is pinned by default.** `bench/calib_gpu.cu` pins the `std::vector` in place
   with `cudaHostRegister`, so the GPU copies straight from it instead of through a
   driver staging buffer. Pinning costs time once, so the program prints the pin and
   copy times; `./calib FILE --pageable` runs without it for comparison. The upload
@@ -265,7 +265,7 @@ boundary, and the CPU waits once per layer to read m.
 
 ### Speedup on the GPU
 
-- **T(1):** the one-thread CPU loop in `calib.cu`.
+- **T(1):** the one-thread CPU loop in `bench/calib_cpu.cpp`.
 - **T(grid):** GPU time with a given number of blocks.
 - **Speedup:** T(1) / T(grid). Grid-stride loops stay correct at any grid size, so
   sweep 1, 2, 4, ... blocks up to a full GPU. The search kernels always use 1,921

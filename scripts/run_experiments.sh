@@ -4,6 +4,10 @@
 #   bash scripts/run_experiments.sh 12345    # only the experiments listed
 # Needs data/ from "prepare.py --images 4096" and a Release build in cmake-build-release.
 # Logs go to results/raw; scripts/summarize.py turns them into tables and plots.
+# Every time is the median of 20 runs after a warm-up, caches flushed before each (TIMED_RUNS
+# in common/calib_common.h), the same for the GPU, the CPU baseline and MPI. Each timing
+# configuration is also launched LAUNCHES times and summarize.py takes each time's median across launches,
+# because an occasional launch is slow in all of its runs.
 # Runs one after another, so no experiment's timing is disturbed by another.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,6 +18,8 @@ LAYERS=$(seq -w 1 19) # layer 00's input is the image, so it isn't calibrated
 unset DISPLAY          # otherwise Open MPI probes for an X display over ssh and prints warnings
 RUN=${1:-123456}       # which experiments to run
 want() { [[ $RUN == *$1* ]]; }
+LAUNCHES=3
+launches() { for _ in $(seq $LAUNCHES); do "$@"; done; }
 
 # P2 on p ranks: one per physical core up to 22, then hardware threads (the CPU has 22
 # cores, 44 threads)
@@ -32,7 +38,7 @@ if want 1; then
     # Thresholds, checks against the CPU, GPU and CPU time per step, histogram variants
     for L in $LAYERS; do
         echo "== layer $L"
-        $B/calib "data/layer${L}_act.bin" --images 512
+        launches $B/calib "data/layer${L}_act.bin" --images 512
     done > "$OUT/p1_layers.txt"
 fi
 
@@ -41,7 +47,7 @@ if want 2; then
     # absmax and histogram with 1 .. 660 blocks; the searches always use one block per candidate
     for G in 1 2 4 8 16 32 64 128 256 512 660; do
         echo "== grid $G"
-        $B/calib data/layer01_act.bin --images 512 --grid "$G" --no-cpu
+        launches $B/calib data/layer01_act.bin --images 512 --grid "$G" --no-cpu
     done > "$OUT/p1_grid.txt"
 fi
 
@@ -49,7 +55,7 @@ if want 3; then
     echo "3/6 P1 vs problem size"
     for N in 512 1024 2048 4096; do
         echo "== images $N"
-        $B/calib data/layer01_act.bin --images "$N"
+        launches $B/calib data/layer01_act.bin --images "$N"
     done > "$OUT/p1_size.txt"
 fi
 
@@ -61,7 +67,7 @@ if want 4; then
         N=${CASE#*:}
         for P in 1 2 4 8 16 22 32 44; do
             echo "== layer $L images $N p $P"
-            mpi "$P" "data/layer${L}_act.bin" --images "$N"
+            launches mpi "$P" "data/layer${L}_act.bin" --images "$N"
         done
     done > "$OUT/p2_strong.txt"
 fi
@@ -71,7 +77,7 @@ if want 5; then
     # 64 images per rank on layer 01
     for P in 1 2 4 8 16 22 32 44; do
         echo "== p $P"
-        mpi "$P" data/layer01_act.bin --images $((64 * P))
+        launches mpi "$P" data/layer01_act.bin --images $((64 * P))
     done > "$OUT/p2_weak.txt"
 fi
 

@@ -1,20 +1,17 @@
-// Algorithm 1, P1 (CUDA). Run from the project folder:
-//   ./cmake-build-release/calib data/layer01_act.bin [--radius R] [--first K] [--images N]
-//                                                     [--grid G] [--no-cpu] [--pageable]
-// --radius: smoothing, 0 = off (default). --first, --images: calibrate on images K .. K + N - 1.
-// --grid: blocks for absmax and histogram (default: fill every SM once).
-// --no-cpu: skip the one-thread version and the checks.
+// Algorithm 1 on the GPU (P1): the kernels, and one host function per step that launches
+// them. No timing or checking here; bench/calib_gpu.cu times these steps and checks them
+// against the one-thread version.
+#pragma once
+
 #include <cuda_runtime.h>
 #include <cub/block/block_scan.cuh>
 
-#include <cstring>
-
-#include "calib_common.h" // file reading, NBINS, the one-thread version of every step
+#include "calib_common.h" // NBINS, NCANDIDATES, LEVELS
 
 // Order for one layer:
 //   absmax -> histogram -> smooth (optional) -> KL, MSE -> argmin for each
 //                       -> percentile (raw histogram)
-// Zero d_max_bits and d_hist on the host before launching.
+// The step functions at the end of this file launch them in that order.
 
 // Sums value across a block using warp shuffles, then s_red[32 warps].
 // KL and MSE need this to total one number from every thread.
@@ -356,292 +353,102 @@ __global__ void argmin_kernel(const float* d_score, int count, int* d_best) {
 
 }
 
-static void cuda_check(const char* what) {
+inline void cuda_check(const char* what) {
     if (cudaError_t e = cudaGetLastError(); e != cudaSuccess) {
         std::fprintf(stderr, "%s: %s\n", what, cudaGetErrorString(e));
         std::exit(1);
     }
 }
 
-int main(int argc, char** argv) {
-    const char* usage = "usage: calib FILE [--radius R] [--first K] [--images N] [--grid G] [--no-cpu] [--pageable]\n";
-    if (argc < 2) { std::fprintf(stderr, "%s", usage); return 2; }
-    bool pinned = true;
-    bool run_cpu = true;              // the one-thread version: T(1) and the checks
-    int radius = 0;                   // smoothing, 0 = off
-    int grid = 0;                     // blocks for absmax and histogram, 0 = fill every SM once
-    size_t first = 0, images = 0;     // images = 0: every image from first on
-    for (int a = 2; a < argc; ++a) {
-        if (std::strcmp(argv[a], "--pageable") == 0) pinned = false;
-        else if (std::strcmp(argv[a], "--no-cpu") == 0) run_cpu = false;
-        else if (std::strcmp(argv[a], "--grid") == 0 && a + 1 < argc) grid = std::atoi(argv[++a]);
-        else if (std::strcmp(argv[a], "--radius") == 0 && a + 1 < argc) radius = std::atoi(argv[++a]);
-        else if (std::strcmp(argv[a], "--first") == 0 && a + 1 < argc) first = std::strtoull(argv[++a], nullptr, 10);
-        else if (std::strcmp(argv[a], "--images") == 0 && a + 1 < argc) images = std::strtoull(argv[++a], nullptr, 10);
-        else { std::fprintf(stderr, "%s", usage); return 2; }
-    }
-
-    cudaDeviceProp prop{};
-    cudaGetDeviceProperties(&prop, 0);
-    std::printf("%s: %d SMs, shared memory %zu KB (opt-in %zu KB)\n", prop.name,
-                prop.multiProcessorCount, prop.sharedMemPerBlock / 1024,
-                prop.sharedMemPerBlockOptin / 1024);
-
-    // Read activations tensors from file
-    size_t file_images = 0;
-    std::vector<float> act = read_tensor(argv[1], first, images, file_images);
-    const size_t n = act.size();
-    const size_t bytes = n * sizeof(float);
-    const size_t used = images ? images : file_images - first;
-    std::printf("%s: images %zu .. %zu of %zu, %zu values, smoothing radius %d\n", argv[1], first,
-                first + used - 1, file_images, n, radius);
-
-    // Settings
-    if (grid <= 0) grid = prop.multiProcessorCount * (prop.maxThreadsPerMultiProcessor / 256); // fills every SM once, 660 here
-    std::printf("grid %d blocks of 256 for absmax and histogram\n", grid);
-    const std::vector<float> weights = gaussian_weights(radius);
-    const std::vector<double>& qs = PERCENTILES;
-    const int nq = static_cast<int>(qs.size());
-    constexpr int GPU_RUNS = 10; // timed runs, after one warm-up run
-    const int CPU_RUNS = run_cpu ? 3 : 0;
-
-    // init GPU memory is made before timing
-    float* d_tensor = nullptr;
-    int* d_max = nullptr;
-    unsigned* d_hist = nullptr;        // the pipeline's histogram (shared + zero trick)
-    unsigned* d_hist_global = nullptr; // variant: global atomics only
-    unsigned* d_hist_plain = nullptr;  // variant: shared, no zero trick
+// One layer's device buffers and results. The activations x are uploaded by the caller.
+struct GpuCalib {
+    const float* x = nullptr; // n activations on the GPU
+    size_t n = 0;
+    int grid = 0;             // blocks for absmax and histogram
+    int radius = 0;           // smoothing, 0 = off
+    int nq = 0;               // percentiles
+    int* d_max = nullptr;     // m as float bits, for atomicMax
+    unsigned* d_hist = nullptr;
     float* d_weights = nullptr;
     float* d_smooth = nullptr;
     float* d_mse = nullptr;
     float* d_kl = nullptr;
-    int* d_best = nullptr;
+    int* d_best = nullptr;    // [0] MSE, [1] KL, candidate index
     double* d_q = nullptr;
     int* d_pbins = nullptr;
-    cudaMalloc(&d_tensor, bytes);
-    cudaMalloc(&d_max, sizeof(int));
-    cudaMalloc(&d_hist, NBINS * sizeof(unsigned));
-    cudaMalloc(&d_hist_global, NBINS * sizeof(unsigned));
-    cudaMalloc(&d_hist_plain, NBINS * sizeof(unsigned));
-    cudaMalloc(&d_weights, weights.size() * sizeof(float));
-    cudaMalloc(&d_smooth, NBINS * sizeof(float));
-    cudaMalloc(&d_mse, NCANDIDATES * sizeof(float));
-    cudaMalloc(&d_kl, NCANDIDATES * sizeof(float));
-    cudaMalloc(&d_best, 2 * sizeof(int));
-    cudaMalloc(&d_q, nq * sizeof(double));
-    cudaMalloc(&d_pbins, nq * sizeof(int));
-    // Writing a buffer twice the L2 size before each run pushes the tensor out of the
-    // cache. Without it, runs after the first read x from L2 and look faster than memory allows.
-    const size_t flush_bytes = 2 * static_cast<size_t>(prop.l2CacheSize);
-    void* d_flush = nullptr;
-    cudaMalloc(&d_flush, flush_bytes);
-    cuda_check("cudaMalloc");
-    std::printf("L2 cache %d MB\n", prop.l2CacheSize >> 20);
+    float max = 0.0f, bins_per_unit = 0.0f, width = 0.0f; // from step 1, on the host
+};
 
-    // Pin act in place so the GPU copies straight from it. Pinning costs time once;
-    // compare pin + copy against a --pageable run to see whether it pays off.
-    double start = now();
-    if (pinned) cudaHostRegister(act.data(), bytes, cudaHostRegisterDefault);
-    const double pin_time = now() - start;
+inline GpuCalib gpu_calib_alloc(const float* d_x, size_t n, int grid, int radius,
+                                const std::vector<float>& weights, const std::vector<double>& qs) {
+    GpuCalib c;
+    c.x = d_x;
+    c.n = n;
+    c.grid = grid;
+    c.radius = radius;
+    c.nq = static_cast<int>(qs.size());
+    cudaMalloc(&c.d_max, sizeof(int));
+    cudaMalloc(&c.d_hist, NBINS * sizeof(unsigned));
+    cudaMalloc(&c.d_weights, weights.size() * sizeof(float));
+    cudaMalloc(&c.d_smooth, NBINS * sizeof(float));
+    cudaMalloc(&c.d_mse, NCANDIDATES * sizeof(float));
+    cudaMalloc(&c.d_kl, NCANDIDATES * sizeof(float));
+    cudaMalloc(&c.d_best, 2 * sizeof(int));
+    cudaMalloc(&c.d_q, c.nq * sizeof(double));
+    cudaMalloc(&c.d_pbins, c.nq * sizeof(int));
+    cudaMemcpy(c.d_weights, weights.data(), weights.size() * sizeof(float), cudaMemcpyHostToDevice);
+    cudaMemcpy(c.d_q, qs.data(), c.nq * sizeof(double), cudaMemcpyHostToDevice);
+    cuda_check("gpu_calib_alloc");
+    return c;
+}
 
-    // Copy tensor to gpu
-    start = now();
-    cudaMemcpy(d_tensor, act.data(), bytes, cudaMemcpyHostToDevice);
-    cudaDeviceSynchronize();
-    const double copy_time = now() - start;
-    cuda_check("move tensors");
-    std::printf("upload %.1f MB %s: pin %.6f s, copy %.6f s (%.1f GB/s)\n", bytes / 1e6,
-                pinned ? "pinned" : "pageable", pin_time, copy_time, bytes / copy_time / 1e9);
-    cudaMemcpy(d_weights, weights.data(), weights.size() * sizeof(float), cudaMemcpyHostToDevice);
-    cudaMemcpy(d_q, qs.data(), nq * sizeof(double), cudaMemcpyHostToDevice);
+inline void gpu_calib_free(GpuCalib& c) {
+    cudaFree(c.d_max);
+    cudaFree(c.d_hist);
+    cudaFree(c.d_weights);
+    cudaFree(c.d_smooth);
+    cudaFree(c.d_mse);
+    cudaFree(c.d_kl);
+    cudaFree(c.d_best);
+    cudaFree(c.d_q);
+    cudaFree(c.d_pbins);
+}
 
-    // GPU pipeline. Events are timestamps the GPU records itself, so ev[s] to ev[s + 1]
-    // is the GPU time of step s with no CPU overhead mixed in.
-    constexpr int NSTEPS = 8;
-    const char* step_names[NSTEPS] = {"absmax", "histogram", "smooth", "mse", "argmin_mse",
-                                      "kl", "argmin_kl", "percentile"};
-    cudaEvent_t ev[NSTEPS + 1];
-    for (cudaEvent_t& e : ev) cudaEventCreate(&e);
-    double gpu_ms[NSTEPS] = {};
-    float maxVal = 0.0f, bins_per_unit = 0.0f, width = 0.0f;
+// The steps, in order. Each only launches work, except absmax, which waits for m.
 
-    for (int run = 0; run <= GPU_RUNS; ++run) { // run 0 is for warmup only
-        cudaMemset(d_flush, run, flush_bytes);  // start cold, outside the timed part
-        cudaEventRecord(ev[0]);
-        cudaMemset(d_max, 0, sizeof(int));
-        absmax_kernel<<<grid, 256>>>(d_tensor, n, d_max);
-        // The CPU needs m for the bucket math, so this copy is part of the algorithm
-        cudaMemcpy(&maxVal, d_max, sizeof(float), cudaMemcpyDeviceToHost);
-        bins_per_unit = NBINS / maxVal;
-        width = maxVal / NBINS;
-        cudaEventRecord(ev[1]);
+// 1. m = max |x|. The host needs m for the bin math, so this copy is part of the algorithm.
+inline void step_absmax(GpuCalib& c) {
+    cudaMemset(c.d_max, 0, sizeof(int));
+    absmax_kernel<<<c.grid, 256>>>(c.x, c.n, c.d_max);
+    cudaMemcpy(&c.max, c.d_max, sizeof(float), cudaMemcpyDeviceToHost);
+    c.bins_per_unit = NBINS / c.max;
+    c.width = c.max / NBINS;
+}
 
-        cudaMemset(d_hist, 0, NBINS * sizeof(unsigned));
-        hist_kernel<true><<<grid, 256>>>(d_tensor, n, bins_per_unit, d_hist);
-        cudaEventRecord(ev[2]);
+// 2. Histogram of |x|: shared memory per block, zeros warp-aggregated
+inline void step_histogram(GpuCalib& c) {
+    cudaMemset(c.d_hist, 0, NBINS * sizeof(unsigned));
+    hist_kernel<true><<<c.grid, 256>>>(c.x, c.n, c.bins_per_unit, c.d_hist);
+}
 
-        smooth_kernel<<<2, 1024>>>(d_hist, d_weights, radius, d_smooth);
-        cudaEventRecord(ev[3]);
+// 3. Smoothed copy for KL and MSE (a plain copy at radius 0)
+inline void step_smooth(GpuCalib& c) {
+    smooth_kernel<<<2, 1024>>>(c.d_hist, c.d_weights, c.radius, c.d_smooth);
+}
 
-        mse_kernel<<<NCANDIDATES, 256>>>(d_smooth, width, static_cast<float>(n), d_mse);
-        cudaEventRecord(ev[4]);
-        argmin_kernel<<<1, 1024>>>(d_mse, NCANDIDATES, d_best);
-        cudaEventRecord(ev[5]);
+// 4. MSE score per candidate, one block each
+inline void step_mse(GpuCalib& c) {
+    mse_kernel<<<NCANDIDATES, 256>>>(c.d_smooth, c.width, static_cast<float>(c.n), c.d_mse);
+}
 
-        kl_kernel<<<NCANDIDATES, 256>>>(d_smooth, d_kl);
-        cudaEventRecord(ev[6]);
-        argmin_kernel<<<1, 1024>>>(d_kl, NCANDIDATES, d_best + 1);
-        cudaEventRecord(ev[7]);
+inline void step_argmin_mse(GpuCalib& c) { argmin_kernel<<<1, 1024>>>(c.d_mse, NCANDIDATES, c.d_best); }
 
-        percentile_kernel<<<1, 1024>>>(d_hist, static_cast<unsigned>(n), d_q, nq, d_pbins);
-        cudaEventRecord(ev[8]);
+// 5. KL score per candidate, one block each
+inline void step_kl(GpuCalib& c) { kl_kernel<<<NCANDIDATES, 256>>>(c.d_smooth, c.d_kl); }
 
-        // Wait for the last event, then read the gaps between events
-        cudaEventSynchronize(ev[NSTEPS]);
-        cuda_check("GPU pipeline");
-        if (run == 0) continue;
-        for (int s = 0; s < NSTEPS; ++s) {
-            float ms = 0.0f;
-            cudaEventElapsedTime(&ms, ev[s], ev[s + 1]);
-            gpu_ms[s] += ms / GPU_RUNS;
-        }
-    }
+inline void step_argmin_kl(GpuCalib& c) { argmin_kernel<<<1, 1024>>>(c.d_kl, NCANDIDATES, c.d_best + 1); }
 
-    // Histogram variants for the contention comparison, timed the same way but not part
-    // of the pipeline. Each includes clearing its output.
-    double variant_ms[3] = {}; // global atomics, shared, shared + zero trick
-    for (int run = 0; run <= GPU_RUNS; ++run) {
-        // Variant v is timed from ev[2v] to ev[2v + 1]; the flushes between pairs aren't timed
-        cudaMemset(d_flush, run, flush_bytes);
-        cudaEventRecord(ev[0]);
-        cudaMemset(d_hist_global, 0, NBINS * sizeof(unsigned));
-        hist_global_kernel<<<grid, 256>>>(d_tensor, n, bins_per_unit, d_hist_global);
-        cudaEventRecord(ev[1]);
-        cudaMemset(d_flush, run, flush_bytes);
-        cudaEventRecord(ev[2]);
-        cudaMemset(d_hist_plain, 0, NBINS * sizeof(unsigned));
-        hist_kernel<false><<<grid, 256>>>(d_tensor, n, bins_per_unit, d_hist_plain);
-        cudaEventRecord(ev[3]);
-        cudaMemset(d_flush, run, flush_bytes);
-        cudaEventRecord(ev[4]);
-        cudaMemset(d_hist, 0, NBINS * sizeof(unsigned)); // same counts as the pipeline wrote
-        hist_kernel<true><<<grid, 256>>>(d_tensor, n, bins_per_unit, d_hist);
-        cudaEventRecord(ev[5]);
-
-        cudaEventSynchronize(ev[5]);
-        cuda_check("histogram variants");
-        if (run == 0) continue;
-        for (int v = 0; v < 3; ++v) {
-            float ms = 0.0f;
-            cudaEventElapsedTime(&ms, ev[2 * v], ev[2 * v + 1]);
-            variant_ms[v] += ms / GPU_RUNS;
-        }
-    }
-
-    // CPU pipeline: the whole algorithm on one thread, timed per step. It lives in
-    // common/calib_cpu.cpp so the host compiler builds it exactly as it builds P2.
-    const CpuResult cpu = run_cpu ? cpu_pipeline(act.data(), n, weights, qs, CPU_RUNS) : CpuResult{};
-    const double* cpu_ms = cpu.ms;
-    const float cpu_max = cpu.max;
-    const std::vector<unsigned>& cpu_hist = cpu.hist;
-    const std::vector<float>& cpu_sm = cpu.smooth;
-    const std::vector<float>& cpu_mse_score = cpu.mse;
-    const std::vector<float>& cpu_kl_score = cpu.kl;
-    const int cpu_best_mse = cpu.best_mse, cpu_best_kl = cpu.best_kl;
-    const std::vector<int>& cpu_pbins = cpu.pbins;
-
-    // Copy the GPU results back
-    std::vector<unsigned> hist(NBINS), hist_global(NBINS), hist_plain(NBINS);
-    std::vector<float> smooth(NBINS), mse(NCANDIDATES), kl(NCANDIDATES);
-    int best[2] = {};
-    std::vector<int> pbins(nq);
-    cudaMemcpy(hist.data(), d_hist, NBINS * sizeof(unsigned), cudaMemcpyDeviceToHost);
-    cudaMemcpy(hist_global.data(), d_hist_global, NBINS * sizeof(unsigned), cudaMemcpyDeviceToHost);
-    cudaMemcpy(hist_plain.data(), d_hist_plain, NBINS * sizeof(unsigned), cudaMemcpyDeviceToHost);
-    cudaMemcpy(smooth.data(), d_smooth, NBINS * sizeof(float), cudaMemcpyDeviceToHost);
-    cudaMemcpy(mse.data(), d_mse, NCANDIDATES * sizeof(float), cudaMemcpyDeviceToHost);
-    cudaMemcpy(kl.data(), d_kl, NCANDIDATES * sizeof(float), cudaMemcpyDeviceToHost);
-    cudaMemcpy(best, d_best, 2 * sizeof(int), cudaMemcpyDeviceToHost);
-    cudaMemcpy(pbins.data(), d_pbins, nq * sizeof(int), cudaMemcpyDeviceToHost);
-    cuda_check("copy results");
-
-    // Number of entries where GPU and CPU differ by more than abs_tol + rel * |cpu|.
-    // Counts must match exactly; float sums are added in a different order, so allow a little.
-    auto count_differ = [](const auto& gpu, const auto& cpu, double rel, double abs_tol) {
-        int wrong = 0;
-        for (size_t k = 0; k < gpu.size(); ++k) {
-            const double g = gpu[k], c = cpu[k];
-            if (std::fabs(g - c) > abs_tol + rel * std::fabs(c)) wrong++;
-        }
-        return wrong;
-    };
-    if (run_cpu) {
-        std::printf("\nchecks against the CPU:\n");
-        std::printf("  max: GPU %f, CPU %f\n", maxVal, cpu_max);
-        std::printf("  histogram: %d / %d / %d buckets differ (global / shared / zero trick)\n",
-                    count_differ(hist_global, cpu_hist, 0, 0), count_differ(hist_plain, cpu_hist, 0, 0),
-                    count_differ(hist, cpu_hist, 0, 0));
-        std::printf("  smooth: %d buckets differ\n", count_differ(smooth, cpu_sm, 1e-3, 1e-3));
-        std::printf("  mse: %d candidates differ\n", count_differ(mse, cpu_mse_score, 1e-3, 0));
-        std::printf("  kl: %d candidates differ\n", count_differ(kl, cpu_kl_score, 1e-3, 1e-5));
-        // argmin is checked on the GPU's own scores, since near-ties can rank differently on the CPU's
-        std::printf("  argmin: MSE bucket %d (expected %d), KL bucket %d (expected %d)\n",
-                    128 + best[0], 128 + cpu_argmin(mse), 128 + best[1], 128 + cpu_argmin(kl));
-        std::printf("  percentile: %d of %d buckets differ\n", count_differ(pbins, cpu_pbins, 0, 0), nq);
-    }
-
-    std::printf("\ncutoffs:\n");
-    std::printf("  max: T = %f\n", maxVal);
-    std::printf("  MSE: bucket %d, T = %f\n", 128 + best[0], static_cast<float>(128 + best[0]) * width);
-    std::printf("  KL: bucket %d, T = %f\n", 128 + best[1], (static_cast<float>(128 + best[1]) + 0.5f) * width);
-    if (run_cpu)
-        std::printf("  CPU scores pick: MSE bucket %d, KL bucket %d\n", 128 + cpu_best_mse, 128 + cpu_best_kl);
-    for (int k = 0; k < nq; ++k)
-        std::printf("  percentile %.4f%%: bucket %d, T = %f\n", qs[k] * 100, pbins[k],
-                    static_cast<float>(pbins[k] + 1) * width);
-    print_result(radius, first, used, maxVal, width, 128 + best[0], 128 + best[1], pbins);
-
-    if (run_cpu)
-        std::printf("\ntiming: GPU average of %d runs after 1 warm-up, CPU average of %d runs after 1 warm-up\n",
-                    GPU_RUNS, CPU_RUNS);
-    else
-        std::printf("\ntiming: GPU average of %d runs after 1 warm-up; CPU skipped (--no-cpu)\n", GPU_RUNS);
-    std::printf("  %-12s %10s %10s %9s\n", "step", "GPU ms", "CPU ms", "speedup");
-    double gpu_total = 0, cpu_total = 0;
-    for (int s = 0; s < NSTEPS; ++s) {
-        std::printf("  %-12s %10.4f %10.3f %8.1fx\n", step_names[s], gpu_ms[s], cpu_ms[s],
-                    cpu_ms[s] / gpu_ms[s]);
-        gpu_total += gpu_ms[s];
-        cpu_total += cpu_ms[s];
-    }
-    std::printf("  %-12s %10.4f %10.3f %8.1fx\n", "total", gpu_total, cpu_total, cpu_total / gpu_total);
-    // One line for scripts: GPU ms per step, then the total
-    std::printf("gpu_ms:");
-    for (int s = 0; s < NSTEPS; ++s) std::printf(" %s %.5f", step_names[s], gpu_ms[s]);
-    std::printf(" total %.5f\n", gpu_total);
-    if (run_cpu) {
-        std::printf("cpu_ms:");
-        for (int s = 0; s < NSTEPS; ++s) std::printf(" %s %.4f", step_names[s], cpu_ms[s]);
-        std::printf(" total %.4f\n", cpu_total);
-    }
-    std::printf("  histogram variants (GPU ms): global atomics %.4f, shared %.4f, shared + zero trick %.4f\n",
-                variant_ms[0], variant_ms[1], variant_ms[2]);
-    std::printf("hist_ms: global %.5f shared %.5f zero_trick %.5f\n", variant_ms[0], variant_ms[1], variant_ms[2]);
-
-    for (cudaEvent_t& e : ev) cudaEventDestroy(e);
-    cudaFree(d_tensor);
-    cudaFree(d_max);
-    cudaFree(d_hist);
-    cudaFree(d_hist_global);
-    cudaFree(d_hist_plain);
-    cudaFree(d_weights);
-    cudaFree(d_smooth);
-    cudaFree(d_mse);
-    cudaFree(d_kl);
-    cudaFree(d_best);
-    cudaFree(d_q);
-    cudaFree(d_pbins);
-    cudaFree(d_flush);
-    if (pinned) cudaHostUnregister(act.data());
-    return 0;
+// 6. Percentile bins from the raw histogram
+inline void step_percentile(GpuCalib& c) {
+    percentile_kernel<<<1, 1024>>>(c.d_hist, static_cast<unsigned>(c.n), c.d_q, c.nq, c.d_pbins);
 }

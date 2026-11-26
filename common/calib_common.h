@@ -1,10 +1,9 @@
-// Algorithm 1 host code shared by P1 (cuda/calib.cu) and P2 (mpi/calib_mpi.cpp): the file
-// format, the timer, the smoothing weights, and the one-thread version of every step.
-// P1 uses the one-thread version to check its kernels and as T(1). P2 runs the same
-// functions on its share of the data, so both programs score candidates identically.
+// Algorithm 1 host code shared by P1 and P2: the file format, the smoothing weights, and
+// the one-thread version of every step. No timing here (that is in bench/).
+// P1's benchmark uses the one-thread version to check the kernels and as T(1). P2 runs the
+// same functions on its share of the data, so both programs score candidates identically.
 #pragma once
 
-#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -47,11 +46,6 @@ inline std::vector<float> read_tensor(const char* path, size_t first, size_t ima
     }
     std::fclose(f);
     return data;
-}
-
-inline double now() {
-    using namespace std::chrono;
-    return duration<double>(steady_clock::now().time_since_epoch()).count();
 }
 
 // Smoothing weights: a bell curve with sigma = radius / 2, adding up to 1. radius 0 gives {1}.
@@ -185,20 +179,6 @@ inline std::vector<int> cpu_percentile(const std::vector<unsigned>& hist, size_t
     }
     return bins;
 }
-
-// The whole algorithm on one thread, every output kept, each step timed (average ms of
-// `runs` runs after one warm-up). Defined in calib_cpu.cpp, compiled by the host compiler:
-// built through nvcc, the same loops ran up to 2x slower, which made P1's T(1) unfair.
-struct CpuResult {
-    float max = 0.0f;
-    std::vector<unsigned> hist;
-    std::vector<float> smooth, mse, kl;
-    int best_mse = 0, best_kl = 0;
-    std::vector<int> pbins;
-    double ms[8] = {}; // absmax, histogram, smooth, mse, argmin_mse, kl, argmin_kl, percentile
-};
-CpuResult cpu_pipeline(const float* x, size_t n, const std::vector<float>& weights,
-                       const std::vector<double>& qs, int runs);
 
 // The thresholds every run prints on one "result:" line, so scripts can grep them.
 // Bucket i -> T: MSE i * width, KL (i + 0.5) * width, percentile (bin + 1) * width.

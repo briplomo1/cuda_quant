@@ -1,5 +1,6 @@
-// Algorithm 2 kernels. Add a main and a CMake target when you start P3.
-// Matrices are row-major. cuBLAS and cuSOLVER calls run between these kernels.
+// Algorithm 2 kernels (P3). Algorithm code only: the benchmark and checks go in bench/,
+// like Algorithm 1's. Matrices are row-major. cuBLAS and cuSOLVER calls run between these
+// kernels.
 //
 // Order for one layer:
 //   For each image chunk: im2col -> hessian
@@ -9,6 +10,8 @@
 //   row_scales
 //   For each block of columns: gptq_sweep -> cuBLAS GEMM on the later columns
 //   Optional act-order: gather_columns (Q) with the inverse permutation
+#pragma once
+
 #include <cuda_runtime.h>
 
 #include <cstdint>

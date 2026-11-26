@@ -34,18 +34,27 @@ def pairs(line):
 
 
 def blocks(path):
-    """Splits a log at its '== ...' header lines -> [(header, [lines])]."""
-    out = []
+    """Splits a log at its '== ...' header lines -> [(header, [lines])]. The launches of one
+    configuration share a header, so their lines end up in one block."""
+    out = {}
+    head = None
     for line in path.read_text().splitlines():
         if line.startswith("== "):
-            out.append((line[3:], []))
-        elif out:
-            out[-1][1].append(line)
-    return out
+            head = line[3:]
+            out.setdefault(head, [])
+        elif head is not None:
+            out[head].append(line)
+    return list(out.items())
 
 
 def find(lines, prefix):
-    return next((l for l in lines if l.startswith(prefix)), None)
+    """The first line starting with prefix. For a timing line ('gpu_ms:' and the like) seen once
+    per launch, a line holding each key's median across the launches."""
+    found = [l for l in lines if l.startswith(prefix)]
+    if len(found) <= 1 or not prefix.endswith("_ms:"):
+        return found[0] if found else None
+    runs = [pairs(l) for l in found]
+    return prefix + " " + " ".join(f"{k} {statistics.median(r[k] for r in runs)}" for k in runs[0])
 
 
 def table(header, rows):
@@ -106,8 +115,8 @@ def main():
         (THRESH / f"{m}.txt").write_text("0\n" + "".join(f"{p1[l]['result'][m]:.6f}\n" for l in layers))
 
     md.append("## P1 time per step (ms, 512 images)\n")
-    md.append("GPU: CUDA events, average of 10 runs after a warm-up, L2 flushed before each run. "
-              "CPU: one thread, average of 3 runs.\n")
+    md.append("GPU: CUDA events. CPU: one thread. Both: median of 20 runs after a warm-up, "
+              "caches flushed before each run; median of 3 launches.\n")
     rows = []
     for l in layers:
         g, c = p1[l]["gpu"], p1[l]["cpu"]
@@ -161,10 +170,10 @@ def main():
         case = f"layer {w[1]}, {w[3]} images"
         d = pairs(find(lines, "mpi_ms:"))
         strong[case].append(d)
-        results_by_case[case].add(find(lines, "result:"))
+        results_by_case[case].update(l for l in lines if l.startswith("result:"))
     md.append("## P2 strong scaling\n")
-    md.append("Each phase is timed between barriers and reported for the slowest rank, averaged over 5 runs "
-              "after a warm-up. p up to 22 uses one rank per physical core; 32 and 44 use hardware threads.\n")
+    md.append("Each phase is timed between barriers and reported for the slowest rank, the median of 20 runs "
+              "after a warm-up, with caches flushed before each run; median of 3 launches. p up to 22 uses one rank per physical core; 32 and 44 use hardware threads.\n")
     same = all(len(v) == 1 for v in results_by_case.values())
     md.append(("Every p gave identical thresholds in every case.\n" if same else
                "Thresholds differ between p in: " + ", ".join(k for k, v in results_by_case.items() if len(v) > 1)
