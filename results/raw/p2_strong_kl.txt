@@ -1,0 +1,2336 @@
+== layer 01 images 512 p 1
+data/layer01_act.bin: 1 ranks, images 0 .. 511 of 4096, 8388608 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 19.149 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        7.3562      7.3562
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        7.7184      7.7184
+  hist allreduce     comm        0.0005      0.0005
+  smooth+percentile  comp        0.0066      0.0066
+  search             comp       24.5896     24.5896
+  minloc allreduce   comm        0.0002      0.0002
+  computation 39.6708 ms, communication 0.0009 ms, total 39.6717 ms
+mpi_ms: p 1 local_max 7.35617 max_allreduce 0.00027 local_histogram 7.71840 hist_allreduce 0.00047 smooth_percentile 0.00663 search 24.58958 minloc_allreduce 0.00018 search_fastest 24.58958 comp 39.67078 comm 0.00093 total 39.67172
+data/layer01_act.bin: 1 ranks, images 0 .. 511 of 4096, 8388608 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 16.868 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        7.3534      7.3534
+  max allreduce      comm        0.0004      0.0004
+  local histogram    comp        7.8046      7.8046
+  hist allreduce     comm        0.0005      0.0005
+  smooth+percentile  comp        0.0069      0.0069
+  search             comp       24.4095     24.4095
+  minloc allreduce   comm        0.0002      0.0002
+  computation 39.5744 ms, communication 0.0011 ms, total 39.5755 ms
+mpi_ms: p 1 local_max 7.35337 max_allreduce 0.00039 local_histogram 7.80464 hist_allreduce 0.00051 smooth_percentile 0.00690 search 24.40947 minloc_allreduce 0.00020 search_fastest 24.40947 comp 39.57439 comm 0.00111 total 39.57550
+data/layer01_act.bin: 1 ranks, images 0 .. 511 of 4096, 8388608 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 16.834 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        7.3531      7.3531
+  max allreduce      comm        0.0002      0.0002
+  local histogram    comp        7.7539      7.7539
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0069      0.0069
+  search             comp       24.3292     24.3292
+  minloc allreduce   comm        0.0002      0.0002
+  computation 39.4430 ms, communication 0.0008 ms, total 39.4438 ms
+mpi_ms: p 1 local_max 7.35308 max_allreduce 0.00022 local_histogram 7.75387 hist_allreduce 0.00041 smooth_percentile 0.00691 search 24.32915 minloc_allreduce 0.00019 search_fastest 24.32915 comp 39.44301 comm 0.00083 total 39.44384
+== layer 01 images 512 p 2
+data/layer01_act.bin: 2 ranks, images 0 .. 511 of 4096, 8388608 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 9.460 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        3.6889      3.6313
+  max allreduce      comm        0.0012      0.0010
+  local histogram    comp        3.8747      3.8016
+  hist allreduce     comm        0.0105      0.0095
+  smooth+percentile  comp        0.0079      0.0072
+  search             comp       12.3077     12.0700
+  minloc allreduce   comm        0.0011      0.0006
+  computation 19.8792 ms, communication 0.0127 ms, total 19.8919 ms
+mpi_ms: p 2 local_max 3.68890 max_allreduce 0.00116 local_histogram 3.87472 hist_allreduce 0.01046 smooth_percentile 0.00793 search 12.30768 minloc_allreduce 0.00107 search_fastest 12.06998 comp 19.87924 comm 0.01269 total 19.89193
+data/layer01_act.bin: 2 ranks, images 0 .. 511 of 4096, 8388608 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 9.779 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        3.6781      3.5969
+  max allreduce      comm        0.0011      0.0010
+  local histogram    comp        3.8804      3.8014
+  hist allreduce     comm        0.0104      0.0093
+  smooth+percentile  comp        0.0079      0.0068
+  search             comp       12.2697     12.0502
+  minloc allreduce   comm        0.0010      0.0007
+  computation 19.8360 ms, communication 0.0125 ms, total 19.8486 ms
+mpi_ms: p 2 local_max 3.67811 max_allreduce 0.00111 local_histogram 3.88037 hist_allreduce 0.01041 smooth_percentile 0.00790 search 12.26967 minloc_allreduce 0.00099 search_fastest 12.05018 comp 19.83605 comm 0.01251 total 19.84856
+data/layer01_act.bin: 2 ranks, images 0 .. 511 of 4096, 8388608 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 8.144 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        3.6759      3.5905
+  max allreduce      comm        0.0012      0.0010
+  local histogram    comp        3.8685      3.7597
+  hist allreduce     comm        0.0112      0.0104
+  smooth+percentile  comp        0.0079      0.0072
+  search             comp       12.3343     12.0294
+  minloc allreduce   comm        0.0009      0.0005
+  computation 19.8866 ms, communication 0.0134 ms, total 19.9000 ms
+mpi_ms: p 2 local_max 3.67591 max_allreduce 0.00122 local_histogram 3.86855 hist_allreduce 0.01124 smooth_percentile 0.00789 search 12.33430 minloc_allreduce 0.00094 search_fastest 12.02942 comp 19.88664 comm 0.01340 total 19.90004
+== layer 01 images 512 p 4
+data/layer01_act.bin: 4 ranks, images 0 .. 511 of 4096, 8388608 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 5.112 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.9292      1.9177
+  max allreduce      comm        0.0022      0.0015
+  local histogram    comp        2.0550      2.0136
+  hist allreduce     comm        0.0163      0.0155
+  smooth+percentile  comp        0.0079      0.0067
+  search             comp        6.4903      6.4532
+  minloc allreduce   comm        0.0030      0.0009
+  computation 10.4825 ms, communication 0.0215 ms, total 10.5041 ms
+mpi_ms: p 4 local_max 1.92923 max_allreduce 0.00222 local_histogram 2.05502 hist_allreduce 0.01632 smooth_percentile 0.00794 search 6.49034 minloc_allreduce 0.00299 search_fastest 6.45318 comp 10.48253 comm 0.02153 total 10.50406
+data/layer01_act.bin: 4 ranks, images 0 .. 511 of 4096, 8388608 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 5.522 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.9259      1.9179
+  max allreduce      comm        0.0018      0.0014
+  local histogram    comp        2.0376      2.0047
+  hist allreduce     comm        0.0152      0.0146
+  smooth+percentile  comp        0.0078      0.0067
+  search             comp        6.4769      6.4567
+  minloc allreduce   comm        0.0032      0.0008
+  computation 10.4483 ms, communication 0.0202 ms, total 10.4685 ms
+mpi_ms: p 4 local_max 1.92594 max_allreduce 0.00177 local_histogram 2.03763 hist_allreduce 0.01522 smooth_percentile 0.00777 search 6.47691 minloc_allreduce 0.00321 search_fastest 6.45672 comp 10.44826 comm 0.02020 total 10.46846
+data/layer01_act.bin: 4 ranks, images 0 .. 511 of 4096, 8388608 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 5.032 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.9232      1.9169
+  max allreduce      comm        0.0020      0.0015
+  local histogram    comp        2.0299      1.9834
+  hist allreduce     comm        0.0157      0.0152
+  smooth+percentile  comp        0.0074      0.0066
+  search             comp        6.4315      6.4060
+  minloc allreduce   comm        0.0031      0.0009
+  computation 10.3920 ms, communication 0.0207 ms, total 10.4127 ms
+mpi_ms: p 4 local_max 1.92320 max_allreduce 0.00197 local_histogram 2.02987 hist_allreduce 0.01565 smooth_percentile 0.00744 search 6.43148 minloc_allreduce 0.00307 search_fastest 6.40602 comp 10.39199 comm 0.02069 total 10.41268
+== layer 01 images 512 p 8
+data/layer01_act.bin: 8 ranks, images 0 .. 511 of 4096, 8388608 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 3.654 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9874      0.9821
+  max allreduce      comm        0.0025      0.0017
+  local histogram    comp        1.0527      1.0144
+  hist allreduce     comm        0.0216      0.0198
+  smooth+percentile  comp        0.0080      0.0068
+  search             comp        3.3294      3.3071
+  minloc allreduce   comm        0.0022      0.0012
+  computation 5.3775 ms, communication 0.0263 ms, total 5.4038 ms
+mpi_ms: p 8 local_max 0.98739 max_allreduce 0.00252 local_histogram 1.05274 hist_allreduce 0.02158 smooth_percentile 0.00796 search 3.32943 minloc_allreduce 0.00221 search_fastest 3.30714 comp 5.37753 comm 0.02631 total 5.40383
+data/layer01_act.bin: 8 ranks, images 0 .. 511 of 4096, 8388608 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 3.604 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9876      0.9820
+  max allreduce      comm        0.0026      0.0017
+  local histogram    comp        1.0563      1.0242
+  hist allreduce     comm        0.0217      0.0200
+  smooth+percentile  comp        0.0078      0.0067
+  search             comp        3.3483      3.3012
+  minloc allreduce   comm        0.0021      0.0014
+  computation 5.4000 ms, communication 0.0264 ms, total 5.4264 ms
+mpi_ms: p 8 local_max 0.98762 max_allreduce 0.00261 local_histogram 1.05628 hist_allreduce 0.02168 smooth_percentile 0.00777 search 3.34834 minloc_allreduce 0.00209 search_fastest 3.30116 comp 5.40001 comm 0.02638 total 5.42639
+data/layer01_act.bin: 8 ranks, images 0 .. 511 of 4096, 8388608 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 3.671 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9873      0.9818
+  max allreduce      comm        0.0025      0.0018
+  local histogram    comp        1.0468      1.0178
+  hist allreduce     comm        0.0209      0.0189
+  smooth+percentile  comp        0.0078      0.0068
+  search             comp        3.3385      3.3046
+  minloc allreduce   comm        0.0020      0.0013
+  computation 5.3804 ms, communication 0.0255 ms, total 5.4058 ms
+mpi_ms: p 8 local_max 0.98729 max_allreduce 0.00251 local_histogram 1.04677 hist_allreduce 0.02094 smooth_percentile 0.00782 search 3.33851 minloc_allreduce 0.00202 search_fastest 3.30458 comp 5.38038 comm 0.02547 total 5.40585
+== layer 01 images 512 p 16
+data/layer01_act.bin: 16 ranks, images 0 .. 511 of 4096, 8388608 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 3.344 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.5146      0.5062
+  max allreduce      comm        0.0037      0.0025
+  local histogram    comp        0.5476      0.5155
+  hist allreduce     comm        0.0249      0.0219
+  smooth+percentile  comp        0.0082      0.0070
+  search             comp        1.7393      1.6886
+  minloc allreduce   comm        0.0027      0.0016
+  computation 2.8097 ms, communication 0.0313 ms, total 2.8410 ms
+mpi_ms: p 16 local_max 0.51464 max_allreduce 0.00371 local_histogram 0.54756 hist_allreduce 0.02486 smooth_percentile 0.00820 search 1.73930 minloc_allreduce 0.00273 search_fastest 1.68862 comp 2.80971 comm 0.03130 total 2.84101
+data/layer01_act.bin: 16 ranks, images 0 .. 511 of 4096, 8388608 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 3.466 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.5163      0.5072
+  max allreduce      comm        0.0036      0.0025
+  local histogram    comp        0.5478      0.5163
+  hist allreduce     comm        0.0238      0.0221
+  smooth+percentile  comp        0.0082      0.0072
+  search             comp        1.7297      1.6876
+  minloc allreduce   comm        0.0024      0.0015
+  computation 2.8020 ms, communication 0.0298 ms, total 2.8318 ms
+mpi_ms: p 16 local_max 0.51626 max_allreduce 0.00360 local_histogram 0.54783 hist_allreduce 0.02378 smooth_percentile 0.00818 search 1.72971 minloc_allreduce 0.00241 search_fastest 1.68758 comp 2.80198 comm 0.02979 total 2.83177
+data/layer01_act.bin: 16 ranks, images 0 .. 511 of 4096, 8388608 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 3.461 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.5123      0.5036
+  max allreduce      comm        0.0039      0.0026
+  local histogram    comp        0.5494      0.5210
+  hist allreduce     comm        0.0251      0.0216
+  smooth+percentile  comp        0.0083      0.0073
+  search             comp        1.7215      1.6818
+  minloc allreduce   comm        0.0027      0.0016
+  computation 2.7916 ms, communication 0.0316 ms, total 2.8232 ms
+mpi_ms: p 16 local_max 0.51234 max_allreduce 0.00390 local_histogram 0.54944 hist_allreduce 0.02506 smooth_percentile 0.00833 search 1.72147 minloc_allreduce 0.00266 search_fastest 1.68179 comp 2.79158 comm 0.03161 total 2.82319
+== layer 01 images 512 p 22
+data/layer01_act.bin: 22 ranks, images 0 .. 511 of 4096, 8388608 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.839 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4162      0.3927
+  max allreduce      comm        0.0070      0.0047
+  local histogram    comp        0.4263      0.3937
+  hist allreduce     comm        0.0407      0.0359
+  smooth+percentile  comp        0.0092      0.0076
+  search             comp        1.3412      1.2822
+  minloc allreduce   comm        0.0035      0.0018
+  computation 2.1929 ms, communication 0.0513 ms, total 2.2442 ms
+mpi_ms: p 22 local_max 0.41623 max_allreduce 0.00697 local_histogram 0.42626 hist_allreduce 0.04074 smooth_percentile 0.00921 search 1.34122 minloc_allreduce 0.00355 search_fastest 1.28219 comp 2.19293 comm 0.05125 total 2.24418
+data/layer01_act.bin: 22 ranks, images 0 .. 511 of 4096, 8388608 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.696 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4152      0.3925
+  max allreduce      comm        0.0066      0.0047
+  local histogram    comp        0.4255      0.3925
+  hist allreduce     comm        0.0397      0.0352
+  smooth+percentile  comp        0.0093      0.0077
+  search             comp        1.3391      1.2826
+  minloc allreduce   comm        0.0037      0.0020
+  computation 2.1891 ms, communication 0.0500 ms, total 2.2391 ms
+mpi_ms: p 22 local_max 0.41523 max_allreduce 0.00662 local_histogram 0.42551 hist_allreduce 0.03972 smooth_percentile 0.00928 search 1.33908 minloc_allreduce 0.00368 search_fastest 1.28263 comp 2.18910 comm 0.05001 total 2.23912
+data/layer01_act.bin: 22 ranks, images 0 .. 511 of 4096, 8388608 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.701 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4191      0.3906
+  max allreduce      comm        0.0068      0.0042
+  local histogram    comp        0.4277      0.3949
+  hist allreduce     comm        0.0405      0.0350
+  smooth+percentile  comp        0.0095      0.0077
+  search             comp        1.3161      1.2834
+  minloc allreduce   comm        0.0037      0.0020
+  computation 2.1723 ms, communication 0.0510 ms, total 2.2233 ms
+mpi_ms: p 22 local_max 0.41905 max_allreduce 0.00679 local_histogram 0.42770 hist_allreduce 0.04050 smooth_percentile 0.00951 search 1.31605 minloc_allreduce 0.00368 search_fastest 1.28343 comp 2.17232 comm 0.05097 total 2.22329
+== layer 01 images 512 p 32
+data/layer01_act.bin: 32 ranks, images 0 .. 511 of 4096, 8388608 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.413 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2854      0.2652
+  max allreduce      comm        0.0048      0.0031
+  local histogram    comp        0.3917      0.3750
+  hist allreduce     comm        0.0333      0.0284
+  smooth+percentile  comp        0.0150      0.0127
+  search             comp        1.4073      1.3272
+  minloc allreduce   comm        0.0040      0.0022
+  computation 2.0994 ms, communication 0.0421 ms, total 2.1415 ms
+mpi_ms: p 32 local_max 0.28539 max_allreduce 0.00478 local_histogram 0.39166 hist_allreduce 0.03330 smooth_percentile 0.01505 search 1.40732 minloc_allreduce 0.00401 search_fastest 1.32715 comp 2.09942 comm 0.04209 total 2.14151
+data/layer01_act.bin: 32 ranks, images 0 .. 511 of 4096, 8388608 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.334 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2833      0.2701
+  max allreduce      comm        0.0049      0.0031
+  local histogram    comp        0.4087      0.3888
+  hist allreduce     comm        0.0344      0.0295
+  smooth+percentile  comp        0.0151      0.0131
+  search             comp        1.4628      1.3860
+  minloc allreduce   comm        0.0040      0.0022
+  computation 2.1699 ms, communication 0.0433 ms, total 2.2132 ms
+mpi_ms: p 32 local_max 0.28328 max_allreduce 0.00493 local_histogram 0.40871 hist_allreduce 0.03438 smooth_percentile 0.01513 search 1.46281 minloc_allreduce 0.00396 search_fastest 1.38604 comp 2.16992 comm 0.04327 total 2.21319
+data/layer01_act.bin: 32 ranks, images 0 .. 511 of 4096, 8388608 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.239 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2802      0.2662
+  max allreduce      comm        0.0047      0.0030
+  local histogram    comp        0.3999      0.3770
+  hist allreduce     comm        0.0355      0.0312
+  smooth+percentile  comp        0.0150      0.0130
+  search             comp        1.4001      1.3252
+  minloc allreduce   comm        0.0041      0.0022
+  computation 2.0951 ms, communication 0.0443 ms, total 2.1395 ms
+mpi_ms: p 32 local_max 0.28018 max_allreduce 0.00467 local_histogram 0.39985 hist_allreduce 0.03555 smooth_percentile 0.01498 search 1.40013 minloc_allreduce 0.00411 search_fastest 1.32523 comp 2.09514 comm 0.04433 total 2.13947
+== layer 01 images 512 p 44
+data/layer01_act.bin: 44 ranks, images 0 .. 511 of 4096, 8388608 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 6.387 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.3625      0.2916
+  max allreduce      comm        0.0093      0.0065
+  local histogram    comp        0.3073      0.2707
+  hist allreduce     comm        0.0540      0.0469
+  smooth+percentile  comp        0.0169      0.0133
+  search             comp        1.0809      1.0035
+  minloc allreduce   comm        0.0065      0.0029
+  computation 1.7675 ms, communication 0.0698 ms, total 1.8373 ms
+mpi_ms: p 44 local_max 0.36246 max_allreduce 0.00929 local_histogram 0.30730 hist_allreduce 0.05404 smooth_percentile 0.01685 search 1.08093 minloc_allreduce 0.00645 search_fastest 1.00351 comp 1.76755 comm 0.06979 total 1.83733
+data/layer01_act.bin: 44 ranks, images 0 .. 511 of 4096, 8388608 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 6.349 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.3568      0.2779
+  max allreduce      comm        0.0094      0.0065
+  local histogram    comp        0.3111      0.2699
+  hist allreduce     comm        0.0564      0.0492
+  smooth+percentile  comp        0.0170      0.0138
+  search             comp        1.0723      1.0023
+  minloc allreduce   comm        0.0053      0.0030
+  computation 1.7572 ms, communication 0.0711 ms, total 1.8283 ms
+mpi_ms: p 44 local_max 0.35680 max_allreduce 0.00941 local_histogram 0.31105 hist_allreduce 0.05639 smooth_percentile 0.01703 search 1.07232 minloc_allreduce 0.00529 search_fastest 1.00233 comp 1.75721 comm 0.07109 total 1.82830
+data/layer01_act.bin: 44 ranks, images 0 .. 511 of 4096, 8388608 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 8388608 of 8388608 values
+
+cutoffs:
+  max: T = 6.379721
+  MSE: bucket 2049, T = 6.382836
+  KL: bucket 1683, T = 5.244268
+  percentile 99.9000%: bucket 1091, T = 3.401687
+  percentile 99.9900%: bucket 1566, T = 4.881359
+  percentile 99.9990%: bucket 1820, T = 5.672594
+  percentile 99.9999%: bucket 1969, T = 6.136744
+result: radius 0 first 0 images 512 max 6.379721 mse 6.382836 kl 5.244268 p99.9 3.401687 p99.99 4.881359 p99.999 5.672594 p99.9999 6.136744
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 6.497 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.3631      0.2800
+  max allreduce      comm        0.0096      0.0067
+  local histogram    comp        0.3078      0.2708
+  hist allreduce     comm        0.0541      0.0469
+  smooth+percentile  comp        0.0171      0.0134
+  search             comp        1.1318      1.0040
+  minloc allreduce   comm        0.0050      0.0031
+  computation 1.8197 ms, communication 0.0688 ms, total 1.8885 ms
+mpi_ms: p 44 local_max 0.36308 max_allreduce 0.00962 local_histogram 0.30778 hist_allreduce 0.05414 smooth_percentile 0.01706 search 1.13181 minloc_allreduce 0.00502 search_fastest 1.00396 comp 1.81973 comm 0.06879 total 1.88851
+== layer 08 images 512 p 1
+data/layer08_act.bin: 1 ranks, images 0 .. 511 of 4096, 4194304 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 10.027 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        3.6709      3.6709
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        3.9585      3.9585
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0060      0.0060
+  search             comp       21.6378     21.6378
+  minloc allreduce   comm        0.0001      0.0001
+  computation 29.2731 ms, communication 0.0009 ms, total 29.2740 ms
+mpi_ms: p 1 local_max 3.67086 max_allreduce 0.00033 local_histogram 3.95848 hist_allreduce 0.00043 smooth_percentile 0.00598 search 21.63776 minloc_allreduce 0.00014 search_fastest 21.63776 comp 29.27308 comm 0.00090 total 29.27398
+data/layer08_act.bin: 1 ranks, images 0 .. 511 of 4096, 4194304 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 9.243 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        3.6739      3.6739
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        3.9728      3.9728
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0059      0.0059
+  search             comp       21.6846     21.6846
+  minloc allreduce   comm        0.0002      0.0002
+  computation 29.3372 ms, communication 0.0009 ms, total 29.3381 ms
+mpi_ms: p 1 local_max 3.67390 max_allreduce 0.00027 local_histogram 3.97281 hist_allreduce 0.00043 smooth_percentile 0.00592 search 21.68459 minloc_allreduce 0.00015 search_fastest 21.68459 comp 29.33722 comm 0.00085 total 29.33807
+data/layer08_act.bin: 1 ranks, images 0 .. 511 of 4096, 4194304 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 9.069 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        3.6715      3.6715
+  max allreduce      comm        0.0002      0.0002
+  local histogram    comp        3.9547      3.9547
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0060      0.0060
+  search             comp       21.8191     21.8191
+  minloc allreduce   comm        0.0001      0.0001
+  computation 29.4513 ms, communication 0.0007 ms, total 29.4520 ms
+mpi_ms: p 1 local_max 3.67148 max_allreduce 0.00021 local_histogram 3.95472 hist_allreduce 0.00036 smooth_percentile 0.00602 search 21.81908 minloc_allreduce 0.00014 search_fastest 21.81908 comp 29.45130 comm 0.00071 total 29.45201
+== layer 08 images 512 p 2
+data/layer08_act.bin: 2 ranks, images 0 .. 511 of 4096, 4194304 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 5.248 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.8419      1.7983
+  max allreduce      comm        0.0011      0.0009
+  local histogram    comp        1.9889      1.9329
+  hist allreduce     comm        0.0087      0.0080
+  smooth+percentile  comp        0.0072      0.0061
+  search             comp       11.0337     10.7825
+  minloc allreduce   comm        0.0020      0.0005
+  computation 14.8718 ms, communication 0.0118 ms, total 14.8836 ms
+mpi_ms: p 2 local_max 1.84191 max_allreduce 0.00112 local_histogram 1.98893 hist_allreduce 0.00866 smooth_percentile 0.00723 search 11.03373 minloc_allreduce 0.00200 search_fastest 10.78251 comp 14.87180 comm 0.01178 total 14.88358
+data/layer08_act.bin: 2 ranks, images 0 .. 511 of 4096, 4194304 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 5.444 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.8353      1.7947
+  max allreduce      comm        0.0010      0.0008
+  local histogram    comp        1.9880      1.9467
+  hist allreduce     comm        0.0081      0.0077
+  smooth+percentile  comp        0.0071      0.0066
+  search             comp       11.0034     10.7905
+  minloc allreduce   comm        0.0017      0.0005
+  computation 14.8338 ms, communication 0.0108 ms, total 14.8446 ms
+mpi_ms: p 2 local_max 1.83529 max_allreduce 0.00096 local_histogram 1.98801 hist_allreduce 0.00812 smooth_percentile 0.00714 search 11.00337 minloc_allreduce 0.00167 search_fastest 10.79047 comp 14.83380 comm 0.01075 total 14.84455
+data/layer08_act.bin: 2 ranks, images 0 .. 511 of 4096, 4194304 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 5.140 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.8384      1.7959
+  max allreduce      comm        0.0012      0.0010
+  local histogram    comp        2.0113      1.9864
+  hist allreduce     comm        0.0085      0.0079
+  smooth+percentile  comp        0.0074      0.0071
+  search             comp       11.2229     11.0640
+  minloc allreduce   comm        0.0018      0.0005
+  computation 15.0800 ms, communication 0.0115 ms, total 15.0915 ms
+mpi_ms: p 2 local_max 1.83844 max_allreduce 0.00122 local_histogram 2.01125 hist_allreduce 0.00846 smooth_percentile 0.00742 search 11.22286 minloc_allreduce 0.00181 search_fastest 11.06397 comp 15.07998 comm 0.01149 total 15.09147
+== layer 08 images 512 p 4
+data/layer08_act.bin: 4 ranks, images 0 .. 511 of 4096, 4194304 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 3.039 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9623      0.9589
+  max allreduce      comm        0.0020      0.0013
+  local histogram    comp        1.0414      1.0253
+  hist allreduce     comm        0.0159      0.0139
+  smooth+percentile  comp        0.0072      0.0058
+  search             comp        5.9917      5.7837
+  minloc allreduce   comm        0.0013      0.0008
+  computation 8.0025 ms, communication 0.0192 ms, total 8.0217 ms
+mpi_ms: p 4 local_max 0.96226 max_allreduce 0.00200 local_histogram 1.04143 hist_allreduce 0.01590 smooth_percentile 0.00717 search 5.99167 minloc_allreduce 0.00131 search_fastest 5.78369 comp 8.00254 comm 0.01921 total 8.02174
+data/layer08_act.bin: 4 ranks, images 0 .. 511 of 4096, 4194304 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 3.131 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9626      0.9587
+  max allreduce      comm        0.0019      0.0013
+  local histogram    comp        1.0423      1.0282
+  hist allreduce     comm        0.0140      0.0134
+  smooth+percentile  comp        0.0072      0.0059
+  search             comp        5.9599      5.7811
+  minloc allreduce   comm        0.0013      0.0009
+  computation 7.9720 ms, communication 0.0172 ms, total 7.9892 ms
+mpi_ms: p 4 local_max 0.96263 max_allreduce 0.00192 local_histogram 1.04234 hist_allreduce 0.01400 smooth_percentile 0.00717 search 5.95989 minloc_allreduce 0.00126 search_fastest 5.78114 comp 7.97203 comm 0.01717 total 7.98920
+data/layer08_act.bin: 4 ranks, images 0 .. 511 of 4096, 4194304 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 2.899 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9644      0.9590
+  max allreduce      comm        0.0020      0.0015
+  local histogram    comp        1.0519      1.0315
+  hist allreduce     comm        0.0164      0.0149
+  smooth+percentile  comp        0.0071      0.0059
+  search             comp        6.0055      5.8122
+  minloc allreduce   comm        0.0015      0.0011
+  computation 8.0289 ms, communication 0.0199 ms, total 8.0488 ms
+mpi_ms: p 4 local_max 0.96444 max_allreduce 0.00198 local_histogram 1.05187 hist_allreduce 0.01644 smooth_percentile 0.00707 search 6.00552 minloc_allreduce 0.00153 search_fastest 5.81219 comp 8.02890 comm 0.01995 total 8.04885
+== layer 08 images 512 p 8
+data/layer08_act.bin: 8 ranks, images 0 .. 511 of 4096, 4194304 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 2.378 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4968      0.4895
+  max allreduce      comm        0.0026      0.0017
+  local histogram    comp        0.5388      0.5260
+  hist allreduce     comm        0.0191      0.0172
+  smooth+percentile  comp        0.0074      0.0061
+  search             comp        3.0734      2.9662
+  minloc allreduce   comm        0.0030      0.0012
+  computation 4.1163 ms, communication 0.0247 ms, total 4.1410 ms
+mpi_ms: p 8 local_max 0.49675 max_allreduce 0.00260 local_histogram 0.53877 hist_allreduce 0.01912 smooth_percentile 0.00737 search 3.07341 minloc_allreduce 0.00301 search_fastest 2.96622 comp 4.11630 comm 0.02472 total 4.14103
+data/layer08_act.bin: 8 ranks, images 0 .. 511 of 4096, 4194304 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 2.361 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4930      0.4901
+  max allreduce      comm        0.0026      0.0018
+  local histogram    comp        0.5387      0.5280
+  hist allreduce     comm        0.0206      0.0188
+  smooth+percentile  comp        0.0076      0.0061
+  search             comp        2.9957      2.9673
+  minloc allreduce   comm        0.0029      0.0012
+  computation 4.0349 ms, communication 0.0261 ms, total 4.0610 ms
+mpi_ms: p 8 local_max 0.49299 max_allreduce 0.00261 local_histogram 0.53870 hist_allreduce 0.02058 smooth_percentile 0.00756 search 2.99566 minloc_allreduce 0.00287 search_fastest 2.96733 comp 4.03491 comm 0.02606 total 4.06096
+data/layer08_act.bin: 8 ranks, images 0 .. 511 of 4096, 4194304 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 2.479 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4971      0.4932
+  max allreduce      comm        0.0025      0.0018
+  local histogram    comp        0.5407      0.5264
+  hist allreduce     comm        0.0195      0.0175
+  smooth+percentile  comp        0.0075      0.0061
+  search             comp        3.0687      2.9682
+  minloc allreduce   comm        0.0031      0.0012
+  computation 4.1140 ms, communication 0.0251 ms, total 4.1391 ms
+mpi_ms: p 8 local_max 0.49712 max_allreduce 0.00253 local_histogram 0.54070 hist_allreduce 0.01946 smooth_percentile 0.00745 search 3.06870 minloc_allreduce 0.00313 search_fastest 2.96821 comp 4.11398 comm 0.02512 total 4.13910
+== layer 08 images 512 p 16
+data/layer08_act.bin: 16 ranks, images 0 .. 511 of 4096, 4194304 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.689 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2712      0.2560
+  max allreduce      comm        0.0039      0.0029
+  local histogram    comp        0.2790      0.2670
+  hist allreduce     comm        0.0274      0.0247
+  smooth+percentile  comp        0.0083      0.0067
+  search             comp        1.5943      1.5221
+  minloc allreduce   comm        0.0025      0.0016
+  computation 2.1529 ms, communication 0.0338 ms, total 2.1867 ms
+mpi_ms: p 16 local_max 0.27117 max_allreduce 0.00389 local_histogram 0.27901 hist_allreduce 0.02737 smooth_percentile 0.00833 search 1.59435 minloc_allreduce 0.00254 search_fastest 1.52212 comp 2.15286 comm 0.03380 total 2.18666
+data/layer08_act.bin: 16 ranks, images 0 .. 511 of 4096, 4194304 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.730 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2668      0.2563
+  max allreduce      comm        0.0040      0.0029
+  local histogram    comp        0.2831      0.2675
+  hist allreduce     comm        0.0269      0.0245
+  smooth+percentile  comp        0.0080      0.0067
+  search             comp        1.5544      1.5184
+  minloc allreduce   comm        0.0026      0.0016
+  computation 2.1124 ms, communication 0.0334 ms, total 2.1458 ms
+mpi_ms: p 16 local_max 0.26675 max_allreduce 0.00398 local_histogram 0.28315 hist_allreduce 0.02686 smooth_percentile 0.00804 search 1.55444 minloc_allreduce 0.00260 search_fastest 1.51838 comp 2.11238 comm 0.03344 total 2.14582
+data/layer08_act.bin: 16 ranks, images 0 .. 511 of 4096, 4194304 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.662 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2659      0.2556
+  max allreduce      comm        0.0040      0.0031
+  local histogram    comp        0.2816      0.2706
+  hist allreduce     comm        0.0273      0.0244
+  smooth+percentile  comp        0.0082      0.0069
+  search             comp        1.5575      1.5179
+  minloc allreduce   comm        0.0025      0.0016
+  computation 2.1132 ms, communication 0.0339 ms, total 2.1470 ms
+mpi_ms: p 16 local_max 0.26590 max_allreduce 0.00398 local_histogram 0.28157 hist_allreduce 0.02734 smooth_percentile 0.00816 search 1.55753 minloc_allreduce 0.00254 search_fastest 1.51790 comp 2.11317 comm 0.03386 total 2.14703
+== layer 08 images 512 p 22
+data/layer08_act.bin: 22 ranks, images 0 .. 511 of 4096, 4194304 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.090 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2021      0.1914
+  max allreduce      comm        0.0057      0.0039
+  local histogram    comp        0.2235      0.2029
+  hist allreduce     comm        0.0402      0.0357
+  smooth+percentile  comp        0.0088      0.0070
+  search             comp        1.2012      1.1539
+  minloc allreduce   comm        0.0034      0.0019
+  computation 1.6356 ms, communication 0.0492 ms, total 1.6848 ms
+mpi_ms: p 22 local_max 0.20207 max_allreduce 0.00568 local_histogram 0.22350 hist_allreduce 0.04019 smooth_percentile 0.00877 search 1.20123 minloc_allreduce 0.00338 search_fastest 1.15386 comp 1.63557 comm 0.04924 total 1.68481
+data/layer08_act.bin: 22 ranks, images 0 .. 511 of 4096, 4194304 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.095 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2081      0.1956
+  max allreduce      comm        0.0054      0.0037
+  local histogram    comp        0.2194      0.2020
+  hist allreduce     comm        0.0406      0.0350
+  smooth+percentile  comp        0.0087      0.0071
+  search             comp        1.2055      1.1541
+  minloc allreduce   comm        0.0036      0.0019
+  computation 1.6417 ms, communication 0.0495 ms, total 1.6913 ms
+mpi_ms: p 22 local_max 0.20810 max_allreduce 0.00538 local_histogram 0.21941 hist_allreduce 0.04056 smooth_percentile 0.00870 search 1.20553 minloc_allreduce 0.00359 search_fastest 1.15407 comp 1.64174 comm 0.04953 total 1.69127
+data/layer08_act.bin: 22 ranks, images 0 .. 511 of 4096, 4194304 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.120 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2039      0.1917
+  max allreduce      comm        0.0059      0.0038
+  local histogram    comp        0.2163      0.2029
+  hist allreduce     comm        0.0388      0.0336
+  smooth+percentile  comp        0.0087      0.0069
+  search             comp        1.1896      1.1549
+  minloc allreduce   comm        0.0035      0.0019
+  computation 1.6185 ms, communication 0.0482 ms, total 1.6667 ms
+mpi_ms: p 22 local_max 0.20392 max_allreduce 0.00587 local_histogram 0.21632 hist_allreduce 0.03876 smooth_percentile 0.00868 search 1.18960 minloc_allreduce 0.00353 search_fastest 1.15492 comp 1.61852 comm 0.04816 total 1.66668
+== layer 08 images 512 p 32
+data/layer08_act.bin: 32 ranks, images 0 .. 511 of 4096, 4194304 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.585 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2165      0.1810
+  max allreduce      comm        0.0068      0.0051
+  local histogram    comp        0.1858      0.1801
+  hist allreduce     comm        0.0381      0.0343
+  smooth+percentile  comp        0.0155      0.0118
+  search             comp        1.2825      1.1960
+  minloc allreduce   comm        0.0034      0.0022
+  computation 1.7002 ms, communication 0.0482 ms, total 1.7484 ms
+mpi_ms: p 32 local_max 0.21646 max_allreduce 0.00675 local_histogram 0.18577 hist_allreduce 0.03808 smooth_percentile 0.01546 search 1.28247 minloc_allreduce 0.00340 search_fastest 1.19603 comp 1.70015 comm 0.04823 total 1.74838
+data/layer08_act.bin: 32 ranks, images 0 .. 511 of 4096, 4194304 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.374 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2107      0.1781
+  max allreduce      comm        0.0065      0.0049
+  local histogram    comp        0.1856      0.1787
+  hist allreduce     comm        0.0394      0.0353
+  smooth+percentile  comp        0.0154      0.0117
+  search             comp        1.2743      1.1994
+  minloc allreduce   comm        0.0038      0.0022
+  computation 1.6861 ms, communication 0.0497 ms, total 1.7359 ms
+mpi_ms: p 32 local_max 0.21074 max_allreduce 0.00652 local_histogram 0.18563 hist_allreduce 0.03940 smooth_percentile 0.01544 search 1.27433 minloc_allreduce 0.00382 search_fastest 1.19940 comp 1.68614 comm 0.04975 total 1.73589
+data/layer08_act.bin: 32 ranks, images 0 .. 511 of 4096, 4194304 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.421 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2146      0.1783
+  max allreduce      comm        0.0067      0.0051
+  local histogram    comp        0.1955      0.1828
+  hist allreduce     comm        0.0400      0.0365
+  smooth+percentile  comp        0.0152      0.0114
+  search             comp        1.2794      1.2021
+  minloc allreduce   comm        0.0037      0.0022
+  computation 1.7047 ms, communication 0.0505 ms, total 1.7551 ms
+mpi_ms: p 32 local_max 0.21456 max_allreduce 0.00672 local_histogram 0.19553 hist_allreduce 0.04003 smooth_percentile 0.01522 search 1.27936 minloc_allreduce 0.00371 search_fastest 1.20212 comp 1.70467 comm 0.05046 total 1.75513
+== layer 08 images 512 p 44
+data/layer08_act.bin: 44 ranks, images 0 .. 511 of 4096, 4194304 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 6.151 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2422      0.1832
+  max allreduce      comm        0.0119      0.0090
+  local histogram    comp        0.1468      0.1301
+  hist allreduce     comm        0.0596      0.0528
+  smooth+percentile  comp        0.0159      0.0114
+  search             comp        0.9788      0.9049
+  minloc allreduce   comm        0.0053      0.0029
+  computation 1.3837 ms, communication 0.0769 ms, total 1.4606 ms
+mpi_ms: p 44 local_max 0.24220 max_allreduce 0.01195 local_histogram 0.14680 hist_allreduce 0.05963 smooth_percentile 0.01587 search 0.97881 minloc_allreduce 0.00533 search_fastest 0.90493 comp 1.38368 comm 0.07690 total 1.46058
+data/layer08_act.bin: 44 ranks, images 0 .. 511 of 4096, 4194304 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.708 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2508      0.1901
+  max allreduce      comm        0.0131      0.0104
+  local histogram    comp        0.1476      0.1304
+  hist allreduce     comm        0.0598      0.0528
+  smooth+percentile  comp        0.0160      0.0112
+  search             comp        0.9777      0.9093
+  minloc allreduce   comm        0.0054      0.0028
+  computation 1.3921 ms, communication 0.0784 ms, total 1.4705 ms
+mpi_ms: p 44 local_max 0.25081 max_allreduce 0.01312 local_histogram 0.14758 hist_allreduce 0.05984 smooth_percentile 0.01601 search 0.97769 minloc_allreduce 0.00540 search_fastest 0.90935 comp 1.39210 comm 0.07837 total 1.47046
+data/layer08_act.bin: 44 ranks, images 0 .. 511 of 4096, 4194304 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 4194304 of 4194304 values
+
+cutoffs:
+  max: T = 5.745805
+  MSE: bucket 2049, T = 5.748610
+  KL: bucket 1192, T = 3.345641
+  percentile 99.9000%: bucket 828, T = 2.325816
+  percentile 99.9900%: bucket 1117, T = 3.136626
+  percentile 99.9990%: bucket 1417, T = 3.978297
+  percentile 99.9999%: bucket 1669, T = 4.685300
+result: radius 0 first 0 images 512 max 5.745805 mse 5.748610 kl 3.345641 p99.9 2.325816 p99.99 3.136626 p99.999 3.978297 p99.9999 4.685300
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 6.079 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2430      0.1875
+  max allreduce      comm        0.0124      0.0098
+  local histogram    comp        0.1470      0.1305
+  hist allreduce     comm        0.0593      0.0523
+  smooth+percentile  comp        0.0161      0.0117
+  search             comp        0.9776      0.9052
+  minloc allreduce   comm        0.0050      0.0028
+  computation 1.3837 ms, communication 0.0767 ms, total 1.4604 ms
+mpi_ms: p 44 local_max 0.24296 max_allreduce 0.01239 local_histogram 0.14704 hist_allreduce 0.05931 smooth_percentile 0.01607 search 0.97764 minloc_allreduce 0.00502 search_fastest 0.90520 comp 1.38371 comm 0.07672 total 1.46043
+== layer 14 images 512 p 1
+data/layer14_act.bin: 1 ranks, images 0 .. 511 of 4096, 2097152 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 5.042 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.8337      1.8337
+  max allreduce      comm        0.0002      0.0002
+  local histogram    comp        2.1711      2.1711
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0061      0.0061
+  search             comp       21.3414     21.3414
+  minloc allreduce   comm        0.0001      0.0001
+  computation 25.3522 ms, communication 0.0007 ms, total 25.3529 ms
+mpi_ms: p 1 local_max 1.83367 max_allreduce 0.00021 local_histogram 2.17109 hist_allreduce 0.00036 smooth_percentile 0.00606 search 21.34142 minloc_allreduce 0.00010 search_fastest 21.34142 comp 25.35224 comm 0.00067 total 25.35291
+data/layer14_act.bin: 1 ranks, images 0 .. 511 of 4096, 2097152 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 4.857 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.8338      1.8338
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        2.1784      2.1784
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0059      0.0059
+  search             comp       21.3206     21.3206
+  minloc allreduce   comm        0.0001      0.0001
+  computation 25.3388 ms, communication 0.0008 ms, total 25.3396 ms
+mpi_ms: p 1 local_max 1.83384 max_allreduce 0.00025 local_histogram 2.17842 hist_allreduce 0.00043 smooth_percentile 0.00594 search 21.32059 minloc_allreduce 0.00010 search_fastest 21.32059 comp 25.33879 comm 0.00079 total 25.33958
+data/layer14_act.bin: 1 ranks, images 0 .. 511 of 4096, 2097152 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 4.907 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        1.8340      1.8340
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        2.1705      2.1705
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0059      0.0059
+  search             comp       21.3594     21.3594
+  minloc allreduce   comm        0.0001      0.0001
+  computation 25.3698 ms, communication 0.0008 ms, total 25.3705 ms
+mpi_ms: p 1 local_max 1.83402 max_allreduce 0.00025 local_histogram 2.17051 hist_allreduce 0.00038 smooth_percentile 0.00589 search 21.35935 minloc_allreduce 0.00015 search_fastest 21.35935 comp 25.36976 comm 0.00078 total 25.37054
+== layer 14 images 512 p 2
+data/layer14_act.bin: 2 ranks, images 0 .. 511 of 4096, 2097152 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 2.797 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9183      0.9003
+  max allreduce      comm        0.0009      0.0008
+  local histogram    comp        1.0845      1.0661
+  hist allreduce     comm        0.0078      0.0072
+  smooth+percentile  comp        0.0072      0.0053
+  search             comp       10.8593     10.6528
+  minloc allreduce   comm        0.0022      0.0005
+  computation 12.8692 ms, communication 0.0109 ms, total 12.8801 ms
+mpi_ms: p 2 local_max 0.91826 max_allreduce 0.00091 local_histogram 1.08447 hist_allreduce 0.00778 smooth_percentile 0.00721 search 10.85931 minloc_allreduce 0.00217 search_fastest 10.65279 comp 12.86924 comm 0.01086 total 12.88011
+data/layer14_act.bin: 2 ranks, images 0 .. 511 of 4096, 2097152 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 3.135 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9551      0.9510
+  max allreduce      comm        0.0010      0.0009
+  local histogram    comp        1.1164      1.0852
+  hist allreduce     comm        0.0080      0.0074
+  smooth+percentile  comp        0.0073      0.0063
+  search             comp       11.0953     10.9458
+  minloc allreduce   comm        0.0017      0.0004
+  computation 13.1741 ms, communication 0.0107 ms, total 13.1849 ms
+mpi_ms: p 2 local_max 0.95508 max_allreduce 0.00101 local_histogram 1.11639 hist_allreduce 0.00802 smooth_percentile 0.00734 search 11.09529 minloc_allreduce 0.00172 search_fastest 10.94575 comp 13.17411 comm 0.01075 total 13.18485
+data/layer14_act.bin: 2 ranks, images 0 .. 511 of 4096, 2097152 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 3.258 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.9188      0.8985
+  max allreduce      comm        0.0012      0.0010
+  local histogram    comp        1.0886      1.0646
+  hist allreduce     comm        0.0088      0.0082
+  smooth+percentile  comp        0.0072      0.0061
+  search             comp       10.8826     10.6736
+  minloc allreduce   comm        0.0019      0.0006
+  computation 12.8973 ms, communication 0.0118 ms, total 12.9091 ms
+mpi_ms: p 2 local_max 0.91882 max_allreduce 0.00117 local_histogram 1.08862 hist_allreduce 0.00877 smooth_percentile 0.00723 search 10.88262 minloc_allreduce 0.00187 search_fastest 10.67364 comp 12.89729 comm 0.01181 total 12.90910
+== layer 14 images 512 p 4
+data/layer14_act.bin: 4 ranks, images 0 .. 511 of 4096, 2097152 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 2.412 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4828      0.4793
+  max allreduce      comm        0.0018      0.0014
+  local histogram    comp        0.5717      0.5654
+  hist allreduce     comm        0.0137      0.0130
+  smooth+percentile  comp        0.0069      0.0059
+  search             comp        5.7713      5.7259
+  minloc allreduce   comm        0.0012      0.0008
+  computation 6.8326 ms, communication 0.0167 ms, total 6.8493 ms
+mpi_ms: p 4 local_max 0.48275 max_allreduce 0.00177 local_histogram 0.57170 hist_allreduce 0.01374 smooth_percentile 0.00685 search 5.77133 minloc_allreduce 0.00116 search_fastest 5.72587 comp 6.83263 comm 0.01668 total 6.84931
+data/layer14_act.bin: 4 ranks, images 0 .. 511 of 4096, 2097152 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 2.070 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4813      0.4780
+  max allreduce      comm        0.0018      0.0013
+  local histogram    comp        0.5740      0.5673
+  hist allreduce     comm        0.0136      0.0131
+  smooth+percentile  comp        0.0071      0.0059
+  search             comp        5.7609      5.7227
+  minloc allreduce   comm        0.0012      0.0009
+  computation 6.8234 ms, communication 0.0166 ms, total 6.8399 ms
+mpi_ms: p 4 local_max 0.48130 max_allreduce 0.00176 local_histogram 0.57403 hist_allreduce 0.01362 smooth_percentile 0.00710 search 5.76094 minloc_allreduce 0.00119 search_fastest 5.72275 comp 6.82337 comm 0.01657 total 6.83994
+data/layer14_act.bin: 4 ranks, images 0 .. 511 of 4096, 2097152 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 1.986 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.4847      0.4813
+  max allreduce      comm        0.0020      0.0015
+  local histogram    comp        0.5720      0.5681
+  hist allreduce     comm        0.0139      0.0129
+  smooth+percentile  comp        0.0069      0.0058
+  search             comp        5.7917      5.7674
+  minloc allreduce   comm        0.0014      0.0009
+  computation 6.8553 ms, communication 0.0172 ms, total 6.8725 ms
+mpi_ms: p 4 local_max 0.48472 max_allreduce 0.00197 local_histogram 0.57195 hist_allreduce 0.01391 smooth_percentile 0.00688 search 5.79171 minloc_allreduce 0.00135 search_fastest 5.76738 comp 6.85526 comm 0.01723 total 6.87249
+== layer 14 images 512 p 8
+data/layer14_act.bin: 8 ranks, images 0 .. 511 of 4096, 2097152 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 1.825 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2521      0.2459
+  max allreduce      comm        0.0026      0.0021
+  local histogram    comp        0.2940      0.2893
+  hist allreduce     comm        0.0189      0.0168
+  smooth+percentile  comp        0.0076      0.0063
+  search             comp        2.9786      2.9506
+  minloc allreduce   comm        0.0019      0.0012
+  computation 3.5323 ms, communication 0.0234 ms, total 3.5557 ms
+mpi_ms: p 8 local_max 0.25206 max_allreduce 0.00264 local_histogram 0.29397 hist_allreduce 0.01888 smooth_percentile 0.00764 search 2.97864 minloc_allreduce 0.00188 search_fastest 2.95059 comp 3.53232 comm 0.02339 total 3.55571
+data/layer14_act.bin: 8 ranks, images 0 .. 511 of 4096, 2097152 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 1.772 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2527      0.2463
+  max allreduce      comm        0.0025      0.0018
+  local histogram    comp        0.2935      0.2893
+  hist allreduce     comm        0.0213      0.0193
+  smooth+percentile  comp        0.0076      0.0062
+  search             comp        3.0170      2.9471
+  minloc allreduce   comm        0.0020      0.0013
+  computation 3.5708 ms, communication 0.0258 ms, total 3.5966 ms
+mpi_ms: p 8 local_max 0.25271 max_allreduce 0.00250 local_histogram 0.29349 hist_allreduce 0.02130 smooth_percentile 0.00765 search 3.01695 minloc_allreduce 0.00199 search_fastest 2.94710 comp 3.57080 comm 0.02579 total 3.59659
+data/layer14_act.bin: 8 ranks, images 0 .. 511 of 4096, 2097152 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 1.912 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.2522      0.2464
+  max allreduce      comm        0.0027      0.0020
+  local histogram    comp        0.2938      0.2889
+  hist allreduce     comm        0.0204      0.0188
+  smooth+percentile  comp        0.0073      0.0063
+  search             comp        3.0193      2.9454
+  minloc allreduce   comm        0.0018      0.0012
+  computation 3.5727 ms, communication 0.0249 ms, total 3.5976 ms
+mpi_ms: p 8 local_max 0.25215 max_allreduce 0.00270 local_histogram 0.29384 hist_allreduce 0.02037 smooth_percentile 0.00731 search 3.01935 minloc_allreduce 0.00183 search_fastest 2.94539 comp 3.57266 comm 0.02490 total 3.59756
+== layer 14 images 512 p 16
+data/layer14_act.bin: 16 ranks, images 0 .. 511 of 4096, 2097152 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.132 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1352      0.1274
+  max allreduce      comm        0.0038      0.0027
+  local histogram    comp        0.1540      0.1478
+  hist allreduce     comm        0.0278      0.0243
+  smooth+percentile  comp        0.0081      0.0068
+  search             comp        1.5528      1.5115
+  minloc allreduce   comm        0.0027      0.0015
+  computation 1.8500 ms, communication 0.0343 ms, total 1.8843 ms
+mpi_ms: p 16 local_max 0.13522 max_allreduce 0.00380 local_histogram 0.15397 hist_allreduce 0.02781 smooth_percentile 0.00806 search 1.55278 minloc_allreduce 0.00269 search_fastest 1.51151 comp 1.85003 comm 0.03429 total 1.88433
+data/layer14_act.bin: 16 ranks, images 0 .. 511 of 4096, 2097152 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.297 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1368      0.1274
+  max allreduce      comm        0.0036      0.0027
+  local histogram    comp        0.1538      0.1481
+  hist allreduce     comm        0.0268      0.0242
+  smooth+percentile  comp        0.0082      0.0066
+  search             comp        1.5486      1.5138
+  minloc allreduce   comm        0.0026      0.0016
+  computation 1.8474 ms, communication 0.0329 ms, total 1.8803 ms
+mpi_ms: p 16 local_max 0.13683 max_allreduce 0.00360 local_histogram 0.15383 hist_allreduce 0.02676 smooth_percentile 0.00816 search 1.54857 minloc_allreduce 0.00258 search_fastest 1.51383 comp 1.84739 comm 0.03295 total 1.88034
+data/layer14_act.bin: 16 ranks, images 0 .. 511 of 4096, 2097152 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.325 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1340      0.1278
+  max allreduce      comm        0.0037      0.0028
+  local histogram    comp        0.1543      0.1478
+  hist allreduce     comm        0.0258      0.0235
+  smooth+percentile  comp        0.0079      0.0066
+  search             comp        1.5554      1.5134
+  minloc allreduce   comm        0.0026      0.0016
+  computation 1.8517 ms, communication 0.0322 ms, total 1.8838 ms
+mpi_ms: p 16 local_max 0.13402 max_allreduce 0.00375 local_histogram 0.15431 hist_allreduce 0.02579 smooth_percentile 0.00793 search 1.55543 minloc_allreduce 0.00261 search_fastest 1.51338 comp 1.85169 comm 0.03215 total 1.88384
+== layer 14 images 512 p 22
+data/layer14_act.bin: 22 ranks, images 0 .. 511 of 4096, 2097152 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 3.009 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1027      0.0957
+  max allreduce      comm        0.0049      0.0031
+  local histogram    comp        0.1195      0.1117
+  hist allreduce     comm        0.0405      0.0343
+  smooth+percentile  comp        0.0085      0.0068
+  search             comp        1.1871      1.1469
+  minloc allreduce   comm        0.0033      0.0019
+  computation 1.4178 ms, communication 0.0487 ms, total 1.4665 ms
+mpi_ms: p 22 local_max 0.10273 max_allreduce 0.00490 local_histogram 0.11952 hist_allreduce 0.04049 smooth_percentile 0.00849 search 1.18707 minloc_allreduce 0.00328 search_fastest 1.14691 comp 1.41781 comm 0.04866 total 1.46647
+data/layer14_act.bin: 22 ranks, images 0 .. 511 of 4096, 2097152 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 2.939 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1018      0.0955
+  max allreduce      comm        0.0049      0.0034
+  local histogram    comp        0.1201      0.1120
+  hist allreduce     comm        0.0372      0.0320
+  smooth+percentile  comp        0.0085      0.0068
+  search             comp        1.1863      1.1498
+  minloc allreduce   comm        0.0035      0.0020
+  computation 1.4166 ms, communication 0.0457 ms, total 1.4623 ms
+mpi_ms: p 22 local_max 0.10175 max_allreduce 0.00494 local_histogram 0.12011 hist_allreduce 0.03718 smooth_percentile 0.00846 search 1.18631 minloc_allreduce 0.00355 search_fastest 1.14981 comp 1.41664 comm 0.04567 total 1.46231
+data/layer14_act.bin: 22 ranks, images 0 .. 511 of 4096, 2097152 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 2.878 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1025      0.0957
+  max allreduce      comm        0.0051      0.0032
+  local histogram    comp        0.1202      0.1120
+  hist allreduce     comm        0.0384      0.0334
+  smooth+percentile  comp        0.0082      0.0068
+  search             comp        1.1900      1.1491
+  minloc allreduce   comm        0.0034      0.0019
+  computation 1.4210 ms, communication 0.0469 ms, total 1.4679 ms
+mpi_ms: p 22 local_max 0.10255 max_allreduce 0.00505 local_histogram 0.12023 hist_allreduce 0.03843 smooth_percentile 0.00823 search 1.19004 minloc_allreduce 0.00342 search_fastest 1.14913 comp 1.42104 comm 0.04690 total 1.46793
+== layer 14 images 512 p 32
+data/layer14_act.bin: 32 ranks, images 0 .. 511 of 4096, 2097152 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.376 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1192      0.0934
+  max allreduce      comm        0.0067      0.0052
+  local histogram    comp        0.0960      0.0929
+  hist allreduce     comm        0.0366      0.0330
+  smooth+percentile  comp        0.0151      0.0117
+  search             comp        1.2426      1.1769
+  minloc allreduce   comm        0.0037      0.0021
+  computation 1.4729 ms, communication 0.0470 ms, total 1.5199 ms
+mpi_ms: p 32 local_max 0.11918 max_allreduce 0.00667 local_histogram 0.09597 hist_allreduce 0.03660 smooth_percentile 0.01514 search 1.24263 minloc_allreduce 0.00369 search_fastest 1.17692 comp 1.47292 comm 0.04696 total 1.51988
+data/layer14_act.bin: 32 ranks, images 0 .. 511 of 4096, 2097152 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.230 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1163      0.0934
+  max allreduce      comm        0.0069      0.0053
+  local histogram    comp        0.0972      0.0933
+  hist allreduce     comm        0.0379      0.0342
+  smooth+percentile  comp        0.0151      0.0115
+  search             comp        1.2450      1.1747
+  minloc allreduce   comm        0.0037      0.0021
+  computation 1.4735 ms, communication 0.0484 ms, total 1.5219 ms
+mpi_ms: p 32 local_max 0.11626 max_allreduce 0.00686 local_histogram 0.09717 hist_allreduce 0.03786 smooth_percentile 0.01507 search 1.24499 minloc_allreduce 0.00370 search_fastest 1.17472 comp 1.47350 comm 0.04842 total 1.52192
+data/layer14_act.bin: 32 ranks, images 0 .. 511 of 4096, 2097152 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.096 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1166      0.0934
+  max allreduce      comm        0.0067      0.0051
+  local histogram    comp        0.1021      0.0926
+  hist allreduce     comm        0.0376      0.0342
+  smooth+percentile  comp        0.0153      0.0117
+  search             comp        1.2484      1.1731
+  minloc allreduce   comm        0.0038      0.0022
+  computation 1.4823 ms, communication 0.0480 ms, total 1.5303 ms
+mpi_ms: p 32 local_max 0.11657 max_allreduce 0.00665 local_histogram 0.10210 hist_allreduce 0.03755 smooth_percentile 0.01531 search 1.24837 minloc_allreduce 0.00377 search_fastest 1.17310 comp 1.48235 comm 0.04798 total 1.53032
+== layer 14 images 512 p 44
+data/layer14_act.bin: 44 ranks, images 0 .. 511 of 4096, 2097152 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.835 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1252      0.0946
+  max allreduce      comm        0.0125      0.0096
+  local histogram    comp        0.0764      0.0679
+  hist allreduce     comm        0.0595      0.0521
+  smooth+percentile  comp        0.0162      0.0122
+  search             comp        0.9598      0.8917
+  minloc allreduce   comm        0.0050      0.0028
+  computation 1.1777 ms, communication 0.0769 ms, total 1.2546 ms
+mpi_ms: p 44 local_max 0.12521 max_allreduce 0.01249 local_histogram 0.07645 hist_allreduce 0.05946 smooth_percentile 0.01616 search 0.95983 minloc_allreduce 0.00497 search_fastest 0.89169 comp 1.17766 comm 0.07692 total 1.25458
+data/layer14_act.bin: 44 ranks, images 0 .. 511 of 4096, 2097152 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.596 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1259      0.0933
+  max allreduce      comm        0.0130      0.0098
+  local histogram    comp        0.0808      0.0680
+  hist allreduce     comm        0.0677      0.0586
+  smooth+percentile  comp        0.0160      0.0120
+  search             comp        0.9599      0.8925
+  minloc allreduce   comm        0.0053      0.0027
+  computation 1.1827 ms, communication 0.0861 ms, total 1.2687 ms
+mpi_ms: p 44 local_max 0.12591 max_allreduce 0.01305 local_histogram 0.08084 hist_allreduce 0.06768 smooth_percentile 0.01601 search 0.95992 minloc_allreduce 0.00533 search_fastest 0.89252 comp 1.18267 comm 0.08606 total 1.26873
+data/layer14_act.bin: 44 ranks, images 0 .. 511 of 4096, 2097152 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 2097152 of 2097152 values
+
+cutoffs:
+  max: T = 5.851932
+  MSE: bucket 2049, T = 5.854789
+  KL: bucket 1168, T = 3.338858
+  percentile 99.9000%: bucket 820, T = 2.345916
+  percentile 99.9900%: bucket 1110, T = 3.174559
+  percentile 99.9990%: bucket 1398, T = 3.997486
+  percentile 99.9999%: bucket 1724, T = 4.928995
+result: radius 0 first 0 images 512 max 5.851932 mse 5.854789 kl 3.338858 p99.9 2.345916 p99.99 3.174559 p99.999 3.997486 p99.9999 4.928995
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.723 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.1266      0.0936
+  max allreduce      comm        0.0129      0.0099
+  local histogram    comp        0.0789      0.0677
+  hist allreduce     comm        0.0608      0.0555
+  smooth+percentile  comp        0.0159      0.0120
+  search             comp        0.9595      0.8910
+  minloc allreduce   comm        0.0051      0.0030
+  computation 1.1808 ms, communication 0.0788 ms, total 1.2596 ms
+mpi_ms: p 44 local_max 0.12657 max_allreduce 0.01286 local_histogram 0.07889 hist_allreduce 0.06079 smooth_percentile 0.01587 search 0.95948 minloc_allreduce 0.00511 search_fastest 0.89097 comp 1.18081 comm 0.07876 total 1.25957
+== layer 19 images 512 p 1
+data/layer19_act.bin: 1 ranks, images 0 .. 511 of 4096, 32768 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 0.875 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0297      0.0297
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        0.0218      0.0218
+  hist allreduce     comm        0.0004      0.0004
+  smooth+percentile  comp        0.0080      0.0080
+  search             comp       22.2462     22.2462
+  minloc allreduce   comm        0.0002      0.0002
+  computation 22.3056 ms, communication 0.0009 ms, total 22.3066 ms
+mpi_ms: p 1 local_max 0.02967 max_allreduce 0.00033 local_histogram 0.02175 hist_allreduce 0.00037 smooth_percentile 0.00802 search 22.24619 minloc_allreduce 0.00025 search_fastest 22.24619 comp 22.30562 comm 0.00095 total 22.30657
+data/layer19_act.bin: 1 ranks, images 0 .. 511 of 4096, 32768 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 0.810 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0295      0.0295
+  max allreduce      comm        0.0003      0.0003
+  local histogram    comp        0.0223      0.0223
+  hist allreduce     comm        0.0003      0.0003
+  smooth+percentile  comp        0.0079      0.0079
+  search             comp       22.0314     22.0314
+  minloc allreduce   comm        0.0002      0.0002
+  computation 22.0911 ms, communication 0.0009 ms, total 22.0920 ms
+mpi_ms: p 1 local_max 0.02954 max_allreduce 0.00027 local_histogram 0.02228 hist_allreduce 0.00034 smooth_percentile 0.00791 search 22.03141 minloc_allreduce 0.00024 search_fastest 22.03141 comp 22.09114 comm 0.00086 total 22.09199
+data/layer19_act.bin: 1 ranks, images 0 .. 511 of 4096, 32768 values (512 to 512 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (92160 KB per rank); read 0.825 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0294      0.0294
+  max allreduce      comm        0.0004      0.0004
+  local histogram    comp        0.0232      0.0232
+  hist allreduce     comm        0.0003      0.0003
+  smooth+percentile  comp        0.0077      0.0077
+  search             comp       22.0720     22.0720
+  minloc allreduce   comm        0.0002      0.0002
+  computation 22.1324 ms, communication 0.0009 ms, total 22.1333 ms
+mpi_ms: p 1 local_max 0.02940 max_allreduce 0.00042 local_histogram 0.02324 hist_allreduce 0.00029 smooth_percentile 0.00771 search 22.07203 minloc_allreduce 0.00019 search_fastest 22.07203 comp 22.13239 comm 0.00090 total 22.13330
+== layer 19 images 512 p 2
+data/layer19_act.bin: 2 ranks, images 0 .. 511 of 4096, 32768 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 1.006 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0153      0.0145
+  max allreduce      comm        0.0011      0.0009
+  local histogram    comp        0.0127      0.0108
+  hist allreduce     comm        0.0083      0.0074
+  smooth+percentile  comp        0.0080      0.0066
+  search             comp       11.3800     11.1797
+  minloc allreduce   comm        0.0019      0.0004
+  computation 11.4160 ms, communication 0.0112 ms, total 11.4272 ms
+mpi_ms: p 2 local_max 0.01531 max_allreduce 0.00107 local_histogram 0.01268 hist_allreduce 0.00829 smooth_percentile 0.00800 search 11.37999 minloc_allreduce 0.00187 search_fastest 11.17970 comp 11.41598 comm 0.01122 total 11.42721
+data/layer19_act.bin: 2 ranks, images 0 .. 511 of 4096, 32768 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 0.932 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0149      0.0148
+  max allreduce      comm        0.0012      0.0010
+  local histogram    comp        0.0124      0.0104
+  hist allreduce     comm        0.0083      0.0075
+  smooth+percentile  comp        0.0082      0.0066
+  search             comp       11.5353     11.1826
+  minloc allreduce   comm        0.0021      0.0005
+  computation 11.5707 ms, communication 0.0116 ms, total 11.5823 ms
+mpi_ms: p 2 local_max 0.01492 max_allreduce 0.00122 local_histogram 0.01237 hist_allreduce 0.00832 smooth_percentile 0.00815 search 11.53529 minloc_allreduce 0.00206 search_fastest 11.18258 comp 11.57073 comm 0.01161 total 11.58234
+data/layer19_act.bin: 2 ranks, images 0 .. 511 of 4096, 32768 values (256 to 256 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (46080 KB per rank); read 1.083 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0152      0.0145
+  max allreduce      comm        0.0011      0.0010
+  local histogram    comp        0.0137      0.0104
+  hist allreduce     comm        0.0083      0.0077
+  smooth+percentile  comp        0.0081      0.0074
+  search             comp       11.4748     11.2387
+  minloc allreduce   comm        0.0020      0.0006
+  computation 11.5118 ms, communication 0.0113 ms, total 11.5232 ms
+mpi_ms: p 2 local_max 0.01515 max_allreduce 0.00109 local_histogram 0.01371 hist_allreduce 0.00826 smooth_percentile 0.00812 search 11.47484 minloc_allreduce 0.00198 search_fastest 11.23867 comp 11.51182 comm 0.01133 total 11.52316
+== layer 19 images 512 p 4
+data/layer19_act.bin: 4 ranks, images 0 .. 511 of 4096, 32768 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 1.178 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0084      0.0078
+  max allreduce      comm        0.0019      0.0016
+  local histogram    comp        0.0087      0.0064
+  hist allreduce     comm        0.0167      0.0154
+  smooth+percentile  comp        0.0079      0.0072
+  search             comp        6.0928      6.0659
+  minloc allreduce   comm        0.0019      0.0008
+  computation 6.1178 ms, communication 0.0205 ms, total 6.1383 ms
+mpi_ms: p 4 local_max 0.00845 max_allreduce 0.00192 local_histogram 0.00873 hist_allreduce 0.01666 smooth_percentile 0.00787 search 6.09278 minloc_allreduce 0.00191 search_fastest 6.06592 comp 6.11783 comm 0.02048 total 6.13831
+data/layer19_act.bin: 4 ranks, images 0 .. 511 of 4096, 32768 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 0.984 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0087      0.0078
+  max allreduce      comm        0.0019      0.0015
+  local histogram    comp        0.0082      0.0061
+  hist allreduce     comm        0.0149      0.0139
+  smooth+percentile  comp        0.0082      0.0071
+  search             comp        6.2567      6.0605
+  minloc allreduce   comm        0.0018      0.0007
+  computation 6.2818 ms, communication 0.0186 ms, total 6.3004 ms
+mpi_ms: p 4 local_max 0.00867 max_allreduce 0.00191 local_histogram 0.00822 hist_allreduce 0.01492 smooth_percentile 0.00820 search 6.25671 minloc_allreduce 0.00179 search_fastest 6.06047 comp 6.28181 comm 0.01862 total 6.30043
+data/layer19_act.bin: 4 ranks, images 0 .. 511 of 4096, 32768 values (128 to 128 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (23040 KB per rank); read 1.087 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0089      0.0078
+  max allreduce      comm        0.0019      0.0017
+  local histogram    comp        0.0084      0.0061
+  hist allreduce     comm        0.0151      0.0141
+  smooth+percentile  comp        0.0083      0.0073
+  search             comp        6.1260      6.0796
+  minloc allreduce   comm        0.0020      0.0010
+  computation 6.1516 ms, communication 0.0190 ms, total 6.1706 ms
+mpi_ms: p 4 local_max 0.00887 max_allreduce 0.00191 local_histogram 0.00842 hist_allreduce 0.01506 smooth_percentile 0.00831 search 6.12597 minloc_allreduce 0.00201 search_fastest 6.07958 comp 6.15157 comm 0.01898 total 6.17055
+== layer 19 images 512 p 8
+data/layer19_act.bin: 8 ranks, images 0 .. 511 of 4096, 32768 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 1.388 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0048      0.0041
+  max allreduce      comm        0.0024      0.0018
+  local histogram    comp        0.0054      0.0038
+  hist allreduce     comm        0.0212      0.0192
+  smooth+percentile  comp        0.0088      0.0074
+  search             comp        3.2049      3.1535
+  minloc allreduce   comm        0.0021      0.0013
+  computation 3.2239 ms, communication 0.0257 ms, total 3.2496 ms
+mpi_ms: p 8 local_max 0.00479 max_allreduce 0.00241 local_histogram 0.00541 hist_allreduce 0.02122 smooth_percentile 0.00883 search 3.20487 minloc_allreduce 0.00207 search_fastest 3.15345 comp 3.22390 comm 0.02571 total 3.24961
+data/layer19_act.bin: 8 ranks, images 0 .. 511 of 4096, 32768 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 1.345 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0048      0.0041
+  max allreduce      comm        0.0025      0.0018
+  local histogram    comp        0.0058      0.0039
+  hist allreduce     comm        0.0218      0.0199
+  smooth+percentile  comp        0.0088      0.0074
+  search             comp        3.1985      3.1530
+  minloc allreduce   comm        0.0021      0.0012
+  computation 3.2180 ms, communication 0.0264 ms, total 3.2444 ms
+mpi_ms: p 8 local_max 0.00481 max_allreduce 0.00247 local_histogram 0.00581 hist_allreduce 0.02178 smooth_percentile 0.00882 search 3.19854 minloc_allreduce 0.00215 search_fastest 3.15300 comp 3.21797 comm 0.02640 total 3.24437
+data/layer19_act.bin: 8 ranks, images 0 .. 511 of 4096, 32768 values (64 to 64 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (11520 KB per rank); read 1.379 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0048      0.0041
+  max allreduce      comm        0.0025      0.0019
+  local histogram    comp        0.0049      0.0039
+  hist allreduce     comm        0.0204      0.0184
+  smooth+percentile  comp        0.0085      0.0075
+  search             comp        3.2056      3.1566
+  minloc allreduce   comm        0.0020      0.0012
+  computation 3.2238 ms, communication 0.0248 ms, total 3.2486 ms
+mpi_ms: p 8 local_max 0.00482 max_allreduce 0.00246 local_histogram 0.00487 hist_allreduce 0.02038 smooth_percentile 0.00851 search 3.20556 minloc_allreduce 0.00199 search_fastest 3.15659 comp 3.22376 comm 0.02483 total 3.24859
+== layer 19 images 512 p 16
+data/layer19_act.bin: 16 ranks, images 0 .. 511 of 4096, 32768 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 1.981 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0029      0.0022
+  max allreduce      comm        0.0035      0.0023
+  local histogram    comp        0.0052      0.0028
+  hist allreduce     comm        0.0248      0.0221
+  smooth+percentile  comp        0.0091      0.0077
+  search             comp        1.6790      1.6342
+  minloc allreduce   comm        0.0026      0.0015
+  computation 1.6963 ms, communication 0.0309 ms, total 1.7271 ms
+mpi_ms: p 16 local_max 0.00288 max_allreduce 0.00345 local_histogram 0.00524 hist_allreduce 0.02484 smooth_percentile 0.00911 search 1.67902 minloc_allreduce 0.00256 search_fastest 1.63418 comp 1.69625 comm 0.03086 total 1.72711
+data/layer19_act.bin: 16 ranks, images 0 .. 511 of 4096, 32768 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.030 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0030      0.0021
+  max allreduce      comm        0.0034      0.0025
+  local histogram    comp        0.0042      0.0028
+  hist allreduce     comm        0.0252      0.0226
+  smooth+percentile  comp        0.0091      0.0078
+  search             comp        1.6696      1.6293
+  minloc allreduce   comm        0.0025      0.0016
+  computation 1.6859 ms, communication 0.0312 ms, total 1.7171 ms
+mpi_ms: p 16 local_max 0.00300 max_allreduce 0.00343 local_histogram 0.00420 hist_allreduce 0.02524 smooth_percentile 0.00911 search 1.66963 minloc_allreduce 0.00252 search_fastest 1.62932 comp 1.68594 comm 0.03119 total 1.71712
+data/layer19_act.bin: 16 ranks, images 0 .. 511 of 4096, 32768 values (32 to 32 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (5760 KB per rank); read 2.026 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0028      0.0022
+  max allreduce      comm        0.0033      0.0022
+  local histogram    comp        0.0043      0.0029
+  hist allreduce     comm        0.0245      0.0220
+  smooth+percentile  comp        0.0091      0.0079
+  search             comp        1.6750      1.6299
+  minloc allreduce   comm        0.0026      0.0016
+  computation 1.6913 ms, communication 0.0304 ms, total 1.7216 ms
+mpi_ms: p 16 local_max 0.00282 max_allreduce 0.00329 local_histogram 0.00431 hist_allreduce 0.02449 smooth_percentile 0.00911 search 1.67502 minloc_allreduce 0.00258 search_fastest 1.62989 comp 1.69126 comm 0.03037 total 1.72162
+== layer 19 images 512 p 22
+data/layer19_act.bin: 22 ranks, images 0 .. 511 of 4096, 32768 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 2.689 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0024      0.0016
+  max allreduce      comm        0.0044      0.0026
+  local histogram    comp        0.0050      0.0026
+  hist allreduce     comm        0.0370      0.0316
+  smooth+percentile  comp        0.0094      0.0077
+  search             comp        1.2914      1.2446
+  minloc allreduce   comm        0.0038      0.0019
+  computation 1.3082 ms, communication 0.0451 ms, total 1.3533 ms
+mpi_ms: p 22 local_max 0.00240 max_allreduce 0.00435 local_histogram 0.00495 hist_allreduce 0.03699 smooth_percentile 0.00939 search 1.29143 minloc_allreduce 0.00380 search_fastest 1.24462 comp 1.30817 comm 0.04514 total 1.35331
+data/layer19_act.bin: 22 ranks, images 0 .. 511 of 4096, 32768 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 2.597 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0024      0.0016
+  max allreduce      comm        0.0044      0.0029
+  local histogram    comp        0.0046      0.0025
+  hist allreduce     comm        0.0378      0.0312
+  smooth+percentile  comp        0.0095      0.0077
+  search             comp        1.2827      1.2415
+  minloc allreduce   comm        0.0035      0.0019
+  computation 1.2992 ms, communication 0.0457 ms, total 1.3449 ms
+mpi_ms: p 22 local_max 0.00239 max_allreduce 0.00443 local_histogram 0.00457 hist_allreduce 0.03777 smooth_percentile 0.00951 search 1.28274 minloc_allreduce 0.00350 search_fastest 1.24146 comp 1.29921 comm 0.04570 total 1.34491
+data/layer19_act.bin: 22 ranks, images 0 .. 511 of 4096, 32768 values (23 to 24 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4189 KB per rank); read 2.663 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0025      0.0016
+  max allreduce      comm        0.0044      0.0027
+  local histogram    comp        0.0041      0.0024
+  hist allreduce     comm        0.0364      0.0310
+  smooth+percentile  comp        0.0095      0.0077
+  search             comp        1.2894      1.2415
+  minloc allreduce   comm        0.0035      0.0019
+  computation 1.3055 ms, communication 0.0443 ms, total 1.3498 ms
+mpi_ms: p 22 local_max 0.00249 max_allreduce 0.00442 local_histogram 0.00410 hist_allreduce 0.03639 smooth_percentile 0.00948 search 1.28942 minloc_allreduce 0.00346 search_fastest 1.24153 comp 1.30549 comm 0.04427 total 1.34976
+== layer 19 images 512 p 32
+data/layer19_act.bin: 32 ranks, images 0 .. 511 of 4096, 32768 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.275 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0030      0.0015
+  max allreduce      comm        0.0053      0.0038
+  local histogram    comp        0.0059      0.0043
+  hist allreduce     comm        0.0380      0.0345
+  smooth+percentile  comp        0.0182      0.0147
+  search             comp        1.3947      1.3267
+  minloc allreduce   comm        0.0043      0.0023
+  computation 1.4217 ms, communication 0.0477 ms, total 1.4694 ms
+mpi_ms: p 32 local_max 0.00297 max_allreduce 0.00532 local_histogram 0.00588 hist_allreduce 0.03805 smooth_percentile 0.01824 search 1.39465 minloc_allreduce 0.00428 search_fastest 1.32674 comp 1.42174 comm 0.04765 total 1.46939
+data/layer19_act.bin: 32 ranks, images 0 .. 511 of 4096, 32768 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 3.790 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0030      0.0015
+  max allreduce      comm        0.0049      0.0038
+  local histogram    comp        0.0061      0.0044
+  hist allreduce     comm        0.0379      0.0347
+  smooth+percentile  comp        0.0177      0.0140
+  search             comp        1.3366      1.2718
+  minloc allreduce   comm        0.0038      0.0022
+  computation 1.3634 ms, communication 0.0466 ms, total 1.4101 ms
+mpi_ms: p 32 local_max 0.00299 max_allreduce 0.00489 local_histogram 0.00612 hist_allreduce 0.03793 smooth_percentile 0.01767 search 1.33663 minloc_allreduce 0.00383 search_fastest 1.27180 comp 1.36341 comm 0.04665 total 1.41006
+data/layer19_act.bin: 32 ranks, images 0 .. 511 of 4096, 32768 values (16 to 16 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 3.870 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0030      0.0014
+  max allreduce      comm        0.0052      0.0038
+  local histogram    comp        0.0061      0.0042
+  hist allreduce     comm        0.0386      0.0355
+  smooth+percentile  comp        0.0179      0.0137
+  search             comp        1.3319      1.2583
+  minloc allreduce   comm        0.0039      0.0022
+  computation 1.3589 ms, communication 0.0478 ms, total 1.4067 ms
+mpi_ms: p 32 local_max 0.00296 max_allreduce 0.00524 local_histogram 0.00615 hist_allreduce 0.03865 smooth_percentile 0.01786 search 1.33191 minloc_allreduce 0.00393 search_fastest 1.25829 comp 1.35888 comm 0.04781 total 1.40669
+== layer 19 images 512 p 44
+data/layer19_act.bin: 44 ranks, images 0 .. 511 of 4096, 32768 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.303 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0034      0.0012
+  max allreduce      comm        0.0091      0.0066
+  local histogram    comp        0.0064      0.0038
+  hist allreduce     comm        0.0606      0.0544
+  smooth+percentile  comp        0.0186      0.0143
+  search             comp        1.0254      0.9666
+  minloc allreduce   comm        0.0054      0.0029
+  computation 1.0537 ms, communication 0.0750 ms, total 1.1287 ms
+mpi_ms: p 44 local_max 0.00338 max_allreduce 0.00910 local_histogram 0.00639 hist_allreduce 0.06058 smooth_percentile 0.01858 search 1.02535 minloc_allreduce 0.00536 search_fastest 0.96658 comp 1.05370 comm 0.07504 total 1.12874
+data/layer19_act.bin: 44 ranks, images 0 .. 511 of 4096, 32768 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 4.987 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0033      0.0012
+  max allreduce      comm        0.0104      0.0071
+  local histogram    comp        0.0067      0.0041
+  hist allreduce     comm        0.0605      0.0551
+  smooth+percentile  comp        0.0184      0.0143
+  search             comp        1.0251      0.9601
+  minloc allreduce   comm        0.0058      0.0031
+  computation 1.0535 ms, communication 0.0767 ms, total 1.1302 ms
+mpi_ms: p 44 local_max 0.00327 max_allreduce 0.01041 local_histogram 0.00669 hist_allreduce 0.06049 smooth_percentile 0.01844 search 1.02509 minloc_allreduce 0.00580 search_fastest 0.96011 comp 1.05349 comm 0.07669 total 1.13018
+data/layer19_act.bin: 44 ranks, images 0 .. 511 of 4096, 32768 values (11 to 12 images per rank), smoothing radius 0
+check: histogram counts 32768 of 32768 values
+
+cutoffs:
+  max: T = 6.027231
+  MSE: bucket 2049, T = 6.030174
+  KL: bucket 1912, T = 5.628457
+  percentile 99.9000%: bucket 1511, T = 4.449791
+  percentile 99.9900%: bucket 1801, T = 5.303257
+  percentile 99.9990%: bucket 2047, T = 6.027231
+  percentile 99.9999%: bucket 2047, T = 6.027231
+result: radius 0 first 0 images 512 max 6.027231 mse 6.030174 kl 5.628457 p99.9 4.449791 p99.99 5.303257 p99.999 6.027231 p99.9999 6.027231
+
+timing: median of 20 runs after 1 warm-up, caches flushed before each (4096 KB per rank); read 5.312 ms (I/O, not counted)
+  phase              kind    slowest ms  fastest ms
+  local max          comp        0.0035      0.0013
+  max allreduce      comm        0.0098      0.0069
+  local histogram    comp        0.0062      0.0038
+  hist allreduce     comm        0.0634      0.0549
+  smooth+percentile  comp        0.0185      0.0146
+  search             comp        1.0256      0.9572
+  minloc allreduce   comm        0.0056      0.0030
+  computation 1.0538 ms, communication 0.0788 ms, total 1.1326 ms
+mpi_ms: p 44 local_max 0.00351 max_allreduce 0.00977 local_histogram 0.00618 hist_allreduce 0.06339 smooth_percentile 0.01848 search 1.02559 minloc_allreduce 0.00564 search_fastest 0.95723 comp 1.05376 comm 0.07880 total 1.13257

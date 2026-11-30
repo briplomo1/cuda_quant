@@ -5,6 +5,7 @@
 //                                                [--first K] [--images N] [--runs R]
 // --radius: smoothing, 0 = off (default). --first, --images: calibrate on images K .. K + N - 1.
 // --runs: timed runs after one warm-up (default TIMED_RUNS, 20); the median is reported.
+// --method mse|kl|both: which search to run (default both), to time each method on its own.
 #include <cstring>
 #include <string>
 
@@ -28,16 +29,23 @@ int main(int argc, char** argv) {
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &p);
 
-    const char* usage = "usage: calib_mpi FILE [--radius R] [--first K] [--images N] [--runs R]\n";
+    const char* usage = "usage: calib_mpi FILE [--radius R] [--first K] [--images N] [--runs R] [--method mse|kl|both]\n";
     int radius = 0;               // smoothing, 0 = off
     int runs = TIMED_RUNS;        // timed runs after one warm-up; the median is reported
     size_t first = 0, images = 0; // images = 0: every image from first on
+    bool do_mse = true, do_kl = true;
     bool ok = argc >= 2;
     for (int a = 2; ok && a < argc; ++a) {
         if (std::strcmp(argv[a], "--radius") == 0 && a + 1 < argc) radius = std::atoi(argv[++a]);
         else if (std::strcmp(argv[a], "--runs") == 0 && a + 1 < argc) runs = std::atoi(argv[++a]);
         else if (std::strcmp(argv[a], "--first") == 0 && a + 1 < argc) first = std::strtoull(argv[++a], nullptr, 10);
         else if (std::strcmp(argv[a], "--images") == 0 && a + 1 < argc) images = std::strtoull(argv[++a], nullptr, 10);
+        else if (std::strcmp(argv[a], "--method") == 0 && a + 1 < argc) {
+            const std::string m = argv[++a];
+            ok = m == "mse" || m == "kl" || m == "both";
+            do_mse = m != "kl";
+            do_kl = m != "mse";
+        }
         else ok = false;
     }
     if (!ok || runs < 1) {
@@ -58,6 +66,8 @@ int main(int argc, char** argv) {
     c.rank = rank;
     c.p = p;
     c.weights = gaussian_weights(radius);
+    c.do_mse = do_mse;
+    c.do_kl = do_kl;
     const size_t n = c.n;
     if (rank == 0)
         std::printf("%s: %d ranks, images %zu .. %zu of %zu, %zu values (%zu to %zu images per rank), "

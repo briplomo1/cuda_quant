@@ -14,54 +14,8 @@
 // that checks P1, so P2 gives identical thresholds for every p.
 #pragma once
 
-#include <mpi.h>
-
 #include "calib_common.h"
-
-// This rank's share of the chosen images, read straight from the file.
-struct Slice {
-    std::vector<float> x;  // my values
-    size_t file_images = 0; // images in the file
-    size_t images = 0;      // images all ranks use together
-    size_t per_image = 0;   // values per image
-    size_t my_first = 0;    // first image of mine
-    size_t my_images = 0;   // how many images are mine
-};
-
-// 1. Rank r owns images r * N / p .. (r + 1) * N / p - 1 of the N chosen, so shares differ
-// by at most one image. Images are first in the file, so each share is one contiguous read.
-inline Slice read_slice(const char* path, size_t first, size_t images, int rank, int p) {
-    MPI_File f;
-    if (MPI_File_open(MPI_COMM_WORLD, path, MPI_MODE_RDONLY, MPI_INFO_NULL, &f) != MPI_SUCCESS) {
-        if (rank == 0) std::fprintf(stderr, "cannot open %s\n", path);
-        MPI_Abort(MPI_COMM_WORLD, 1);
-    }
-    // Header: int32 ndim, then ndim int32 dims
-    int32_t ndim = 0;
-    MPI_File_read_at(f, 0, &ndim, 1, MPI_INT32_T, MPI_STATUS_IGNORE);
-    std::vector<int32_t> dims(ndim > 0 ? ndim : 1);
-    MPI_File_read_at(f, sizeof(int32_t), dims.data(), ndim, MPI_INT32_T, MPI_STATUS_IGNORE);
-
-    Slice s;
-    s.file_images = dims[0];
-    s.per_image = 1;
-    for (int i = 1; i < ndim; ++i) s.per_image *= dims[i];
-    if (images == 0 && first < s.file_images) images = s.file_images - first;
-    if (ndim < 1 || images == 0 || first + images > s.file_images) {
-        if (rank == 0) std::fprintf(stderr, "%s has %zu images\n", path, s.file_images);
-        MPI_Abort(MPI_COMM_WORLD, 1);
-    }
-    s.images = images;
-    s.my_first = first + rank * images / p;
-    s.my_images = first + (rank + 1) * images / p - s.my_first;
-
-    // Skip the header and the images before mine
-    s.x.resize(s.my_images * s.per_image);
-    const MPI_Offset offset = sizeof(int32_t) * (1 + ndim) + s.my_first * s.per_image * sizeof(float);
-    MPI_File_read_at(f, offset, s.x.data(), static_cast<int>(s.x.size()), MPI_FLOAT, MPI_STATUS_IGNORE);
-    MPI_File_close(&f);
-    return s;
-}
+#include "mpi_common.h" // Slice, read_slice (step 1)
 
 // A (score, candidate) pair laid out the way MPI_FLOAT_INT expects
 struct ScoreIndex {
@@ -80,6 +34,7 @@ struct MpiCalib {
     std::vector<float> smooth, h; // smoothed histogram, and KL's version of it
     std::vector<int> pbins;
     ScoreIndex best[2] = {};  // [0] = MSE, [1] = KL
+    bool do_mse = true, do_kl = true; // which searches to run; a skipped one keeps INFINITY
 };
 
 // 2. Global max
@@ -113,10 +68,14 @@ inline void step_smooth_percentile(MpiCalib& c) {
 inline void step_search(MpiCalib& c) {
     c.best[0] = c.best[1] = {INFINITY, NCANDIDATES};
     for (int i = c.rank; i < NCANDIDATES; i += c.p) {
-        const float mse = mse_score(c.smooth, c.width, c.n, 128 + i);
-        if (mse < c.best[0].score) c.best[0] = {mse, i};
-        const float kl = kl_score(c.h, 128 + i);
-        if (kl < c.best[1].score) c.best[1] = {kl, i};
+        if (c.do_mse) {
+            const float mse = mse_score(c.smooth, c.width, c.n, 128 + i);
+            if (mse < c.best[0].score) c.best[0] = {mse, i};
+        }
+        if (c.do_kl) {
+            const float kl = kl_score(c.h, 128 + i);
+            if (kl < c.best[1].score) c.best[1] = {kl, i};
+        }
     }
 }
 
