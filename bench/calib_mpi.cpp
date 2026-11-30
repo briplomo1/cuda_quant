@@ -119,13 +119,13 @@ int main(int argc, char** argv) {
 
         std::printf("\ncutoffs:\n");
         std::printf("  max: T = %f\n", c.m);
-        std::printf("  MSE: bucket %d, T = %f\n", 128 + c.best[0].index, static_cast<float>(128 + c.best[0].index) * c.width);
-        std::printf("  KL: bucket %d, T = %f\n", 128 + c.best[1].index,
-                    (static_cast<float>(128 + c.best[1].index) + 0.5f) * c.width);
+        std::printf("  MSE: bucket %d, T = %f\n", LEVELS + c.best[0].index, static_cast<float>(LEVELS + c.best[0].index) * c.width);
+        std::printf("  KL: bucket %d, T = %f\n", LEVELS + c.best[1].index,
+                    (static_cast<float>(LEVELS + c.best[1].index) + 0.5f) * c.width);
         for (size_t k = 0; k < c.pbins.size(); ++k)
             std::printf("  percentile %.4f%%: bucket %d, T = %f\n", PERCENTILES[k] * 100, c.pbins[k],
                         static_cast<float>(c.pbins[k] + 1) * c.width);
-        print_result(radius, first, slice.images, c.m, c.width, 128 + c.best[0].index, 128 + c.best[1].index, c.pbins);
+        print_result(radius, first, slice.images, c.m, c.width, LEVELS + c.best[0].index, LEVELS + c.best[1].index, c.pbins);
 
         std::printf("\ntiming: median of %d runs after 1 warm-up, caches flushed before each (%zu KB per rank); "
                     "read %.3f ms (I/O, not counted)\n", runs, flush_bytes >> 10, t_read * 1e3);

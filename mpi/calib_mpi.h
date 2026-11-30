@@ -69,11 +69,11 @@ inline void step_search(MpiCalib& c) {
     c.best[0] = c.best[1] = {INFINITY, NCANDIDATES};
     for (int i = c.rank; i < NCANDIDATES; i += c.p) {
         if (c.do_mse) {
-            const float mse = mse_score(c.smooth, c.width, c.n, 128 + i);
+            const float mse = mse_score(c.smooth, c.width, c.n, LEVELS + i);
             if (mse < c.best[0].score) c.best[0] = {mse, i};
         }
         if (c.do_kl) {
-            const float kl = kl_score(c.h, 128 + i);
+            const float kl = kl_score(c.h, LEVELS + i);
             if (kl < c.best[1].score) c.best[1] = {kl, i};
         }
     }

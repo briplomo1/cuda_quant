@@ -199,20 +199,20 @@ int main(int argc, char** argv) {
         std::printf("  kl: %d candidates differ\n", count_differ(kl, cpu_kl_score, 1e-3, 1e-5));
         // argmin is checked on the GPU's own scores, since near-ties can rank differently on the CPU's
         std::printf("  argmin: MSE bucket %d (expected %d), KL bucket %d (expected %d)\n",
-                    128 + best[0], 128 + cpu_argmin(mse), 128 + best[1], 128 + cpu_argmin(kl));
+                    LEVELS + best[0], LEVELS + cpu_argmin(mse), LEVELS + best[1], LEVELS + cpu_argmin(kl));
         std::printf("  percentile: %d of %d buckets differ\n", count_differ(pbins, cpu_pbins, 0, 0), c.nq);
     }
 
     std::printf("\ncutoffs:\n");
     std::printf("  max: T = %f\n", c.max);
-    std::printf("  MSE: bucket %d, T = %f\n", 128 + best[0], static_cast<float>(128 + best[0]) * c.width);
-    std::printf("  KL: bucket %d, T = %f\n", 128 + best[1], (static_cast<float>(128 + best[1]) + 0.5f) * c.width);
+    std::printf("  MSE: bucket %d, T = %f\n", LEVELS + best[0], static_cast<float>(LEVELS + best[0]) * c.width);
+    std::printf("  KL: bucket %d, T = %f\n", LEVELS + best[1], (static_cast<float>(LEVELS + best[1]) + 0.5f) * c.width);
     if (run_cpu)
-        std::printf("  CPU scores pick: MSE bucket %d, KL bucket %d\n", 128 + cpu_best_mse, 128 + cpu_best_kl);
+        std::printf("  CPU scores pick: MSE bucket %d, KL bucket %d\n", LEVELS + cpu_best_mse, LEVELS + cpu_best_kl);
     for (int k = 0; k < c.nq; ++k)
         std::printf("  percentile %.4f%%: bucket %d, T = %f\n", qs[k] * 100, pbins[k],
                     static_cast<float>(pbins[k] + 1) * c.width);
-    print_result(radius, first, used, c.max, c.width, 128 + best[0], 128 + best[1], pbins);
+    print_result(radius, first, used, c.max, c.width, LEVELS + best[0], LEVELS + best[1], pbins);
 
     if (run_cpu)
         std::printf("\ntiming: median of %d GPU and %d CPU runs, each after 1 warm-up, caches flushed before each run\n",

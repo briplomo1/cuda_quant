@@ -1,0 +1,2184 @@
+== layer 01 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer01_act.bin: images 0 .. 511 of 512, 16777216 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 67.1 MB pinned: pin 0.003858 s, copy 0.001458 s (46.0 GB/s)
+
+checks against the CPU:
+  max: GPU 2.568015, CPU 2.568015
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 611 (expected 611), KL bucket 837 (expected 837)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.568015
+  MSE: bucket 611, T = 0.766141
+  KL: bucket 837, T = 1.050153
+  CPU scores pick: MSE bucket 611, KL bucket 837
+  percentile 99.9000%: bucket 784, T = 0.984322
+  percentile 99.9900%: bucket 1130, T = 1.418176
+  percentile 99.9990%: bucket 1437, T = 1.803128
+  percentile 99.9999%: bucket 1701, T = 2.134161
+result: radius 0 first 0 images 512 max 2.568015 mse 0.766141 kl 1.050153 p99.9 0.984322 p99.99 1.418176 p99.999 1.803128 p99.9999 2.134161
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0872     14.353    164.5x
+  histogram        0.0461     20.046    434.4x
+  smooth           0.0039      0.004      1.1x
+  mse              0.0082     14.974   1827.9x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.961    852.9x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.3x
+  total            0.1906     70.345    369.1x
+gpu_ms: absmax 0.08723 histogram 0.04614 smooth 0.00394 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.19056
+cpu_ms: absmax 14.3529 histogram 20.0456 smooth 0.0043 mse 14.9744 argmin_mse 0.0019 kl 20.9608 argmin_kl 0.0019 percentile 0.0032 total 70.3450
+  histogram variants (GPU ms): global atomics 4.6620, shared 0.0840, shared + zero trick 0.0881
+hist_ms: global 4.66205 shared 0.08397 zero_trick 0.08806
+== layer 02 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer02_act.bin: images 0 .. 511 of 512, 16777216 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 67.1 MB pinned: pin 0.003137 s, copy 0.001621 s (41.4 GB/s)
+
+checks against the CPU:
+  max: GPU 2.657593, CPU 2.657593
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 566 (expected 566), KL bucket 838 (expected 838)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.657593
+  MSE: bucket 566, T = 0.734471
+  KL: bucket 838, T = 1.088082
+  CPU scores pick: MSE bucket 566, KL bucket 838
+  percentile 99.9000%: bucket 673, T = 0.874618
+  percentile 99.9900%: bucket 962, T = 1.249640
+  percentile 99.9990%: bucket 1344, T = 1.745343
+  percentile 99.9999%: bucket 1684, T = 2.186545
+result: radius 0 first 0 images 512 max 2.657593 mse 0.734471 kl 1.088082 p99.9 0.874618 p99.99 1.249640 p99.999 1.745343 p99.9999 2.186545
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0872     14.390    165.0x
+  histogram        0.0470     20.086    427.0x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.787   1805.0x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.093    817.6x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.3x
+  total            0.1916     69.366    362.0x
+gpu_ms: absmax 0.08722 histogram 0.04704 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.19160
+cpu_ms: absmax 14.3904 histogram 20.0855 smooth 0.0042 mse 14.7867 argmin_mse 0.0019 kl 20.0928 argmin_kl 0.0019 percentile 0.0031 total 69.3664
+  histogram variants (GPU ms): global atomics 4.6807, shared 0.0840, shared + zero trick 0.0881
+hist_ms: global 4.68070 shared 0.08397 zero_trick 0.08806
+== layer 03 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer03_act.bin: images 0 .. 511 of 512, 8388608 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 33.6 MB pinned: pin 0.001620 s, copy 0.000674 s (49.8 GB/s)
+
+checks against the CPU:
+  max: GPU 2.106337, CPU 2.106337
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 616 (expected 616), KL bucket 884 (expected 884)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.106337
+  MSE: bucket 616, T = 0.633547
+  KL: bucket 884, T = 0.909695
+  CPU scores pick: MSE bucket 616, KL bucket 884
+  percentile 99.9000%: bucket 886, T = 0.912266
+  percentile 99.9900%: bucket 1193, T = 1.228011
+  percentile 99.9990%: bucket 1507, T = 1.550955
+  percentile 99.9999%: bucket 1735, T = 1.785450
+result: radius 0 first 0 images 512 max 2.106337 mse 0.633547 kl 0.909695 p99.9 0.912266 p99.99 1.228011 p99.999 1.550955 p99.9999 1.785450
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0515      7.185    139.5x
+  histogram        0.0208      5.840    280.3x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     15.234   1859.7x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.653    840.4x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1297     48.923    377.3x
+gpu_ms: absmax 0.05149 histogram 0.02083 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.12966
+cpu_ms: absmax 7.1845 histogram 5.8402 smooth 0.0038 mse 15.2343 argmin_mse 0.0019 kl 20.6535 argmin_kl 0.0018 percentile 0.0028 total 48.9228
+  histogram variants (GPU ms): global atomics 0.6978, shared 0.0451, shared + zero trick 0.0471
+hist_ms: global 0.69781 shared 0.04506 zero_trick 0.04710
+== layer 04 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer04_act.bin: images 0 .. 511 of 512, 50331648 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 201.3 MB pinned: pin 0.009655 s, copy 0.003874 s (52.0 GB/s)
+
+checks against the CPU:
+  max: GPU 1.404557, CPU 1.404557
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 580 (expected 580), KL bucket 869 (expected 869)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.404557
+  MSE: bucket 580, T = 0.397775
+  KL: bucket 869, T = 0.596319
+  CPU scores pick: MSE bucket 580, KL bucket 869
+  percentile 99.9000%: bucket 799, T = 0.548655
+  percentile 99.9900%: bucket 1085, T = 0.744799
+  percentile 99.9990%: bucket 1313, T = 0.901166
+  percentile 99.9999%: bucket 1624, T = 1.114456
+result: radius 0 first 0 images 512 max 1.404557 mse 0.397775 kl 0.596319 p99.9 0.548655 p99.99 0.744799 p99.999 0.901166 p99.9999 1.114456
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.2200     43.678    198.5x
+  histogram        0.2065     44.585    215.9x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.894   1818.1x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.576    837.2x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.4838    123.743    255.8x
+gpu_ms: absmax 0.22000 histogram 0.20650 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.48384
+cpu_ms: absmax 43.6780 histogram 44.5852 smooth 0.0039 mse 14.8940 argmin_mse 0.0018 kl 20.5755 argmin_kl 0.0018 percentile 0.0026 total 123.7428
+  histogram variants (GPU ms): global atomics 9.4858, shared 0.2171, shared + zero trick 0.2365
+hist_ms: global 9.48584 shared 0.21709 zero_trick 0.23650
+== layer 05 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer05_act.bin: images 0 .. 511 of 512, 50331648 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 201.3 MB pinned: pin 0.006444 s, copy 0.003787 s (53.2 GB/s)
+
+checks against the CPU:
+  max: GPU 2.428040, CPU 2.428040
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 462 (expected 462), KL bucket 612 (expected 612)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.428040
+  MSE: bucket 462, T = 0.547732
+  KL: bucket 612, T = 0.726159
+  CPU scores pick: MSE bucket 462, KL bucket 612
+  percentile 99.9000%: bucket 600, T = 0.712525
+  percentile 99.9900%: bucket 896, T = 1.063453
+  percentile 99.9990%: bucket 1271, T = 1.508040
+  percentile 99.9999%: bucket 1623, T = 1.925360
+result: radius 0 first 0 images 512 max 2.428040 mse 0.547732 kl 0.726159 p99.9 0.712525 p99.99 1.063453 p99.999 1.508040 p99.9999 1.925360
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.2202     43.515    197.6x
+  histogram        0.2065     49.028    237.4x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.652   1788.6x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.627    839.3x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.4840    127.832    264.1x
+gpu_ms: absmax 0.22018 histogram 0.20648 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.48400
+cpu_ms: absmax 43.5148 histogram 49.0280 smooth 0.0038 mse 14.6520 argmin_mse 0.0018 kl 20.6274 argmin_kl 0.0018 percentile 0.0025 total 127.8320
+  histogram variants (GPU ms): global atomics 13.2157, shared 0.2171, shared + zero trick 0.2376
+hist_ms: global 13.21574 shared 0.21709 zero_trick 0.23757
+== layer 06 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer06_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.001903 s, copy 0.001085 s (46.4 GB/s)
+
+checks against the CPU:
+  max: GPU 1.873821, CPU 1.873821
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 682 (expected 682), KL bucket 936 (expected 936)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.873821
+  MSE: bucket 682, T = 0.623997
+  KL: bucket 936, T = 0.856852
+  CPU scores pick: MSE bucket 682, KL bucket 936
+  percentile 99.9000%: bucket 970, T = 0.888418
+  percentile 99.9900%: bucket 1257, T = 1.151009
+  percentile 99.9990%: bucket 1522, T = 1.393472
+  percentile 99.9999%: bucket 1759, T = 1.610315
+result: radius 0 first 0 images 512 max 1.873821 mse 0.623997 kl 0.856852 p99.9 0.888418 p99.99 1.151009 p99.999 1.393472 p99.9999 1.610315
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0670     10.742    160.3x
+  histogram        0.0287      8.346    290.7x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.851   1812.9x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.953    852.6x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.3x
+  total            0.1531     54.902    358.7x
+gpu_ms: absmax 0.06702 histogram 0.02870 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15307
+cpu_ms: absmax 10.7417 histogram 8.3456 smooth 0.0039 mse 14.8511 argmin_mse 0.0019 kl 20.9532 argmin_kl 0.0019 percentile 0.0032 total 54.9025
+  histogram variants (GPU ms): global atomics 1.0486, shared 0.0635, shared + zero trick 0.0655
+hist_ms: global 1.04858 shared 0.06349 zero_trick 0.06554
+== layer 07 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer07_act.bin: images 0 .. 511 of 512, 75497472 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 302.0 MB pinned: pin 0.009620 s, copy 0.005497 s (54.9 GB/s)
+
+checks against the CPU:
+  max: GPU 1.055274, CPU 1.055274
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 598 (expected 598), KL bucket 869 (expected 869)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.055274
+  MSE: bucket 598, T = 0.308132
+  KL: bucket 869, T = 0.448028
+  CPU scores pick: MSE bucket 598, KL bucket 869
+  percentile 99.9000%: bucket 750, T = 0.386968
+  percentile 99.9900%: bucket 1003, T = 0.517331
+  percentile 99.9990%: bucket 1264, T = 0.651817
+  percentile 99.9999%: bucket 1519, T = 0.783211
+result: radius 0 first 0 images 512 max 1.055274 mse 0.308132 kl 0.448028 p99.9 0.386968 p99.99 0.517331 p99.999 0.651817 p99.9999 0.783211
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.3179     65.212    205.1x
+  histogram        0.2805     79.645    283.9x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.911   1820.1x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.471    833.0x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.6558    180.248    274.9x
+gpu_ms: absmax 0.31794 histogram 0.28050 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.65578
+cpu_ms: absmax 65.2115 histogram 79.6448 smooth 0.0039 mse 14.9106 argmin_mse 0.0018 kl 20.4713 argmin_kl 0.0018 percentile 0.0026 total 180.2482
+  histogram variants (GPU ms): global atomics 19.9334, shared 0.3154, shared + zero trick 0.3297
+hist_ms: global 19.93342 shared 0.31539 zero_trick 0.32973
+== layer 08 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer08_act.bin: images 0 .. 511 of 512, 75497472 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 302.0 MB pinned: pin 0.014837 s, copy 0.005458 s (55.3 GB/s)
+
+checks against the CPU:
+  max: GPU 1.602015, CPU 1.602015
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 584 (expected 584), KL bucket 560 (expected 560)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.602015
+  MSE: bucket 584, T = 0.456825
+  KL: bucket 560, T = 0.438442
+  CPU scores pick: MSE bucket 584, KL bucket 560
+  percentile 99.9000%: bucket 651, T = 0.510016
+  percentile 99.9900%: bucket 921, T = 0.721220
+  percentile 99.9990%: bucket 1199, T = 0.938681
+  percentile 99.9999%: bucket 1464, T = 1.145973
+result: radius 0 first 0 images 512 max 1.602015 mse 0.456825 kl 0.438442 p99.9 0.510016 p99.99 0.721220 p99.999 0.938681 p99.9999 1.145973
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.3184     65.329    205.2x
+  histogram        0.2804     91.899    327.7x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.596   1781.7x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.466    832.8x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.6562    192.300    293.1x
+gpu_ms: absmax 0.31840 histogram 0.28043 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.65618
+cpu_ms: absmax 65.3289 histogram 91.8993 smooth 0.0039 mse 14.5960 argmin_mse 0.0018 kl 20.4663 argmin_kl 0.0018 percentile 0.0024 total 192.3003
+  histogram variants (GPU ms): global atomics 26.9691, shared 0.3164, shared + zero trick 0.3297
+hist_ms: global 26.96909 shared 0.31642 zero_trick 0.32973
+== layer 09 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer09_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002275 s, copy 0.001073 s (46.9 GB/s)
+
+checks against the CPU:
+  max: GPU 2.899558, CPU 2.899558
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 634 (expected 634), KL bucket 882 (expected 882)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.899558
+  MSE: bucket 634, T = 0.897617
+  KL: bucket 882, T = 1.249443
+  CPU scores pick: MSE bucket 634, KL bucket 882
+  percentile 99.9000%: bucket 902, T = 1.278467
+  percentile 99.9900%: bucket 1180, T = 1.672060
+  percentile 99.9990%: bucket 1456, T = 2.062820
+  percentile 99.9999%: bucket 1728, T = 2.447918
+result: radius 0 first 0 images 512 max 2.899558 mse 0.897617 kl 1.249443 p99.9 1.278467 p99.99 1.672060 p99.999 2.062820 p99.9999 2.447918
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0667     10.779    161.6x
+  histogram        0.0283      8.610    304.0x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.991   1830.0x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.607    838.5x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1524     54.997    360.9x
+gpu_ms: absmax 0.06672 histogram 0.02832 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15238
+cpu_ms: absmax 10.7787 histogram 8.6096 smooth 0.0043 mse 14.9913 argmin_mse 0.0018 kl 20.6065 argmin_kl 0.0018 percentile 0.0030 total 54.9970
+  histogram variants (GPU ms): global atomics 1.0964, shared 0.0635, shared + zero trick 0.0655
+hist_ms: global 1.09635 shared 0.06349 zero_trick 0.06554
+== layer 10 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer10_act.bin: images 0 .. 511 of 512, 75497472 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 302.0 MB pinned: pin 0.013359 s, copy 0.005527 s (54.6 GB/s)
+
+checks against the CPU:
+  max: GPU 1.556557, CPU 1.556557
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 521 (expected 521), KL bucket 701 (expected 701)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.556557
+  MSE: bucket 521, T = 0.395980
+  KL: bucket 701, T = 0.533166
+  CPU scores pick: MSE bucket 521, KL bucket 701
+  percentile 99.9000%: bucket 650, T = 0.494785
+  percentile 99.9900%: bucket 932, T = 0.709115
+  percentile 99.9990%: bucket 1221, T = 0.928766
+  percentile 99.9999%: bucket 1501, T = 1.141577
+result: radius 0 first 0 images 512 max 1.556557 mse 0.395980 kl 0.533166 p99.9 0.494785 p99.99 0.709115 p99.999 0.928766 p99.9999 1.141577
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.3180     65.518    206.0x
+  histogram        0.2790     82.049    294.1x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.881   1816.5x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.553    836.3x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.6543    183.011    279.7x
+gpu_ms: absmax 0.31798 histogram 0.27898 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.65430
+cpu_ms: absmax 65.5178 histogram 82.0491 smooth 0.0041 mse 14.8807 argmin_mse 0.0018 kl 20.5526 argmin_kl 0.0018 percentile 0.0026 total 183.0105
+  histogram variants (GPU ms): global atomics 22.2036, shared 0.3174, shared + zero trick 0.3287
+hist_ms: global 22.20363 shared 0.31744 zero_trick 0.32870
+== layer 11 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer11_act.bin: images 0 .. 511 of 512, 18874368 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 75.5 MB pinned: pin 0.003520 s, copy 0.001436 s (52.6 GB/s)
+
+checks against the CPU:
+  max: GPU 2.884276, CPU 2.884276
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 396 (expected 396), KL bucket 502 (expected 502)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.884276
+  MSE: bucket 396, T = 0.557702
+  KL: bucket 502, T = 0.707690
+  CPU scores pick: MSE bucket 396, KL bucket 502
+  percentile 99.9000%: bucket 486, T = 0.685861
+  percentile 99.9900%: bucket 798, T = 1.125262
+  percentile 99.9990%: bucket 1192, T = 1.680147
+  percentile 99.9999%: bucket 1680, T = 2.367416
+result: radius 0 first 0 images 512 max 2.884276 mse 0.557702 kl 0.707690 p99.9 0.685861 p99.99 1.125262 p99.999 1.680147 p99.9999 2.367416
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0914     16.233    177.6x
+  histogram        0.0794     19.632    247.2x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.848   1812.5x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.474    792.4x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.2282     70.197    307.7x
+gpu_ms: absmax 0.09141 histogram 0.07941 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.22816
+cpu_ms: absmax 16.2325 histogram 19.6322 smooth 0.0041 mse 14.8481 argmin_mse 0.0018 kl 19.4743 argmin_kl 0.0018 percentile 0.0027 total 70.1974
+  histogram variants (GPU ms): global atomics 5.4939, shared 0.0881, shared + zero trick 0.0963
+hist_ms: global 5.49392 shared 0.08806 zero_trick 0.09626
+== layer 12 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer12_act.bin: images 0 .. 511 of 512, 4194304 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 16.8 MB pinned: pin 0.000982 s, copy 0.000400 s (41.9 GB/s)
+
+checks against the CPU:
+  max: GPU 2.171345, CPU 2.171345
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 728 (expected 728), KL bucket 1034 (expected 1034)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.171345
+  MSE: bucket 728, T = 0.771845
+  KL: bucket 1034, T = 1.096805
+  CPU scores pick: MSE bucket 728, KL bucket 1034
+  percentile 99.9000%: bucket 1018, T = 1.080372
+  percentile 99.9900%: bucket 1313, T = 1.393139
+  percentile 99.9990%: bucket 1629, T = 1.728171
+  percentile 99.9999%: bucket 1842, T = 1.953999
+result: radius 0 first 0 images 512 max 2.171345 mse 0.771845 kl 1.096805 p99.9 1.080372 p99.99 1.393139 p99.999 1.728171 p99.9999 1.953999
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0303      3.588    118.5x
+  histogram        0.0160      2.842    177.8x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.215   1857.3x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.951    852.5x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.3x
+  total            0.1036     42.607    411.2x
+gpu_ms: absmax 0.03029 histogram 0.01598 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.10362
+cpu_ms: absmax 3.5883 histogram 2.8423 smooth 0.0039 mse 15.2149 argmin_mse 0.0018 kl 20.9513 argmin_kl 0.0018 percentile 0.0031 total 42.6075
+  histogram variants (GPU ms): global atomics 0.3886, shared 0.0266, shared + zero trick 0.0287
+hist_ms: global 0.38861 shared 0.02662 zero_trick 0.02867
+== layer 13 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer13_act.bin: images 0 .. 511 of 512, 25165824 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 100.7 MB pinned: pin 0.003676 s, copy 0.001966 s (51.2 GB/s)
+
+checks against the CPU:
+  max: GPU 0.771803, CPU 0.771803
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 740 (expected 740), KL bucket 1044 (expected 1044)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.771803
+  MSE: bucket 740, T = 0.278874
+  KL: bucket 1044, T = 0.393627
+  CPU scores pick: MSE bucket 740, KL bucket 1044
+  percentile 99.9000%: bucket 912, T = 0.344070
+  percentile 99.9900%: bucket 1153, T = 0.434893
+  percentile 99.9990%: bucket 1418, T = 0.534760
+  percentile 99.9999%: bucket 1682, T = 0.634250
+result: radius 0 first 0 images 512 max 0.771803 mse 0.278874 kl 0.393627 p99.9 0.344070 p99.99 0.434893 p99.999 0.534760 p99.9999 0.634250
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.1164     21.724    186.6x
+  histogram        0.1205     25.682    213.1x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.615   1784.0x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.567    836.9x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.2943     82.598    280.6x
+gpu_ms: absmax 0.11645 histogram 0.12053 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.29432
+cpu_ms: absmax 21.7240 histogram 25.6820 smooth 0.0038 mse 14.6148 argmin_mse 0.0018 kl 20.5671 argmin_kl 0.0018 percentile 0.0028 total 82.5981
+  histogram variants (GPU ms): global atomics 6.4307, shared 0.1126, shared + zero trick 0.1229
+hist_ms: global 6.43072 shared 0.11264 zero_trick 0.12288
+== layer 14 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer14_act.bin: images 0 .. 511 of 512, 25165824 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 100.7 MB pinned: pin 0.004692 s, copy 0.001867 s (53.9 GB/s)
+
+checks against the CPU:
+  max: GPU 1.094550, CPU 1.094550
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 658 (expected 658), KL bucket 744 (expected 744)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.094550
+  MSE: bucket 658, T = 0.351667
+  KL: bucket 744, T = 0.397897
+  CPU scores pick: MSE bucket 658, KL bucket 744
+  percentile 99.9000%: bucket 798, T = 0.427024
+  percentile 99.9900%: bucket 1089, T = 0.582548
+  percentile 99.9990%: bucket 1372, T = 0.733797
+  percentile 99.9999%: bucket 1672, T = 0.894132
+result: radius 0 first 0 images 512 max 1.094550 mse 0.351667 kl 0.397897 p99.9 0.427024 p99.99 0.582548 p99.999 0.733797 p99.9999 0.894132
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.1176     21.924    186.5x
+  histogram        0.1211     29.797    246.1x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.993   1830.2x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.736    843.7x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.2960     87.460    295.5x
+gpu_ms: absmax 0.11755 histogram 0.12107 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.29597
+cpu_ms: absmax 21.9243 histogram 29.7969 smooth 0.0038 mse 14.9926 argmin_mse 0.0018 kl 20.7358 argmin_kl 0.0018 percentile 0.0027 total 87.4599
+  histogram variants (GPU ms): global atomics 8.5908, shared 0.1126, shared + zero trick 0.1249
+hist_ms: global 8.59077 shared 0.11264 zero_trick 0.12493
+== layer 15 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer15_act.bin: images 0 .. 511 of 512, 4194304 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 16.8 MB pinned: pin 0.000911 s, copy 0.000461 s (36.4 GB/s)
+
+checks against the CPU:
+  max: GPU 2.857311, CPU 2.857311
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 611 (expected 611), KL bucket 874 (expected 874)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.857311
+  MSE: bucket 611, T = 0.852450
+  KL: bucket 874, T = 1.220077
+  CPU scores pick: MSE bucket 611, KL bucket 874
+  percentile 99.9000%: bucket 850, T = 1.187291
+  percentile 99.9900%: bucket 1098, T = 1.533293
+  percentile 99.9990%: bucket 1340, T = 1.870924
+  percentile 99.9999%: bucket 1652, T = 2.306218
+result: radius 0 first 0 images 512 max 2.857311 mse 0.852450 kl 1.220077 p99.9 1.187291 p99.99 1.533293 p99.999 1.870924 p99.9999 2.306218
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0304      3.590    118.3x
+  histogram        0.0163      2.910    179.0x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.140   1848.2x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.764    804.2x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1040     41.416    398.4x
+gpu_ms: absmax 0.03035 histogram 0.01626 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.10395
+cpu_ms: absmax 3.5903 histogram 2.9105 smooth 0.0039 mse 15.1403 argmin_mse 0.0018 kl 19.7644 argmin_kl 0.0018 percentile 0.0026 total 41.4156
+  histogram variants (GPU ms): global atomics 0.4076, shared 0.0266, shared + zero trick 0.0287
+hist_ms: global 0.40755 shared 0.02662 zero_trick 0.02867
+== layer 16 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer16_act.bin: images 0 .. 511 of 512, 25165824 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 100.7 MB pinned: pin 0.004858 s, copy 0.002226 s (45.2 GB/s)
+
+checks against the CPU:
+  max: GPU 0.849797, CPU 0.849797
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 640 (expected 640), KL bucket 912 (expected 912)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.849797
+  MSE: bucket 640, T = 0.265561
+  KL: bucket 912, T = 0.378633
+  CPU scores pick: MSE bucket 640, KL bucket 912
+  percentile 99.9000%: bucket 775, T = 0.321993
+  percentile 99.9900%: bucket 995, T = 0.413280
+  percentile 99.9990%: bucket 1234, T = 0.512451
+  percentile 99.9999%: bucket 1550, T = 0.643572
+result: radius 0 first 0 images 512 max 0.849797 mse 0.265561 kl 0.378633 p99.9 0.321993 p99.99 0.413280 p99.999 0.512451 p99.9999 0.643572
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.1170     21.714    185.5x
+  histogram        0.1216     28.495    234.3x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.968   1827.1x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.913    810.3x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.2960     85.099    287.5x
+gpu_ms: absmax 0.11704 histogram 0.12163 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.29602
+cpu_ms: absmax 21.7144 histogram 28.4947 smooth 0.0038 mse 14.9677 argmin_mse 0.0019 kl 19.9127 argmin_kl 0.0018 percentile 0.0025 total 85.0994
+  histogram variants (GPU ms): global atomics 7.4735, shared 0.1126, shared + zero trick 0.1229
+hist_ms: global 7.47354 shared 0.11264 zero_trick 0.12288
+== layer 17 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer17_act.bin: images 0 .. 511 of 512, 25165824 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 100.7 MB pinned: pin 0.004089 s, copy 0.001841 s (54.7 GB/s)
+
+checks against the CPU:
+  max: GPU 1.190871, CPU 1.190871
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 602 (expected 602), KL bucket 640 (expected 640)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.190871
+  MSE: bucket 602, T = 0.350051
+  KL: bucket 640, T = 0.372438
+  CPU scores pick: MSE bucket 602, KL bucket 640
+  percentile 99.9000%: bucket 661, T = 0.384940
+  percentile 99.9900%: bucket 951, T = 0.553569
+  percentile 99.9990%: bucket 1298, T = 0.755342
+  percentile 99.9999%: bucket 1737, T = 1.010612
+result: radius 0 first 0 images 512 max 1.190871 mse 0.350051 kl 0.372438 p99.9 0.384940 p99.99 0.553569 p99.999 0.755342 p99.9999 1.010612
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.1173     21.808    186.0x
+  histogram        0.1211     32.599    269.2x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.547   1775.8x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.406    830.3x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.2957     89.371    302.2x
+gpu_ms: absmax 0.11726 histogram 0.12109 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.29570
+cpu_ms: absmax 21.8078 histogram 32.5992 smooth 0.0038 mse 14.5473 argmin_mse 0.0019 kl 20.4063 argmin_kl 0.0018 percentile 0.0026 total 89.3706
+  histogram variants (GPU ms): global atomics 9.4487, shared 0.1126, shared + zero trick 0.1229
+hist_ms: global 9.44866 shared 0.11264 zero_trick 0.12288
+== layer 18 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer18_act.bin: images 0 .. 511 of 512, 4194304 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 16.8 MB pinned: pin 0.000833 s, copy 0.000489 s (34.3 GB/s)
+
+checks against the CPU:
+  max: GPU 3.305039, CPU 3.305039
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 638 (expected 638), KL bucket 914 (expected 914)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 3.305039
+  MSE: bucket 638, T = 1.029597
+  KL: bucket 914, T = 1.475810
+  CPU scores pick: MSE bucket 638, KL bucket 914
+  percentile 99.9000%: bucket 905, T = 1.462093
+  percentile 99.9900%: bucket 1215, T = 1.962367
+  percentile 99.9990%: bucket 1545, T = 2.494917
+  percentile 99.9999%: bucket 1822, T = 2.941937
+result: radius 0 first 0 images 512 max 3.305039 mse 1.029597 kl 1.475810 p99.9 1.462093 p99.99 1.962367 p99.999 2.494917 p99.9999 2.941937
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0302      3.589    118.9x
+  histogram        0.0157      2.739    174.5x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     15.162   1850.8x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.346    827.9x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1032     41.847    405.4x
+gpu_ms: absmax 0.03019 histogram 0.01570 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.10323
+cpu_ms: absmax 3.5894 histogram 2.7394 smooth 0.0038 mse 15.1617 argmin_mse 0.0018 kl 20.3458 argmin_kl 0.0018 percentile 0.0029 total 41.8465
+  histogram variants (GPU ms): global atomics 0.4062, shared 0.0266, shared + zero trick 0.0287
+hist_ms: global 0.40624 shared 0.02662 zero_trick 0.02867
+== layer 19 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer19_act.bin: images 0 .. 511 of 512, 25165824 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 100.7 MB pinned: pin 0.004391 s, copy 0.002253 s (44.7 GB/s)
+
+checks against the CPU:
+  max: GPU 1.458820, CPU 1.458820
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 546 (expected 546), KL bucket 770 (expected 770)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.458820
+  MSE: bucket 546, T = 0.388924
+  KL: bucket 770, T = 0.548838
+  CPU scores pick: MSE bucket 546, KL bucket 770
+  percentile 99.9000%: bucket 639, T = 0.455881
+  percentile 99.9900%: bucket 916, T = 0.653193
+  percentile 99.9990%: bucket 1242, T = 0.885407
+  percentile 99.9999%: bucket 1550, T = 1.104800
+result: radius 0 first 0 images 512 max 1.458820 mse 0.388924 kl 0.548838 p99.9 0.455881 p99.99 0.653193 p99.999 0.885407 p99.9999 1.104800
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.1167     21.750    186.3x
+  histogram        0.1218     30.121    247.3x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.762   1802.0x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.999    813.8x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.2959     86.642    292.8x
+gpu_ms: absmax 0.11674 histogram 0.12179 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.29587
+cpu_ms: absmax 21.7499 histogram 30.1208 smooth 0.0037 mse 14.7624 argmin_mse 0.0018 kl 19.9988 argmin_kl 0.0018 percentile 0.0024 total 86.6416
+  histogram variants (GPU ms): global atomics 8.5125, shared 0.1126, shared + zero trick 0.1229
+hist_ms: global 8.51251 shared 0.11264 zero_trick 0.12288
+== layer 20 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer20_act.bin: images 0 .. 511 of 512, 6291456 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 25.2 MB pinned: pin 0.001203 s, copy 0.000560 s (44.9 GB/s)
+
+checks against the CPU:
+  max: GPU 4.141677, CPU 4.141677
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 304 (expected 304), KL bucket 213 (expected 213)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 4.141677
+  MSE: bucket 304, T = 0.614780
+  KL: bucket 213, T = 0.431762
+  CPU scores pick: MSE bucket 304, KL bucket 213
+  percentile 99.9000%: bucket 379, T = 0.768475
+  percentile 99.9900%: bucket 585, T = 1.185070
+  percentile 99.9990%: bucket 853, T = 1.727047
+  percentile 99.9999%: bucket 1451, T = 2.936384
+result: radius 0 first 0 images 512 max 4.141677 mse 0.614780 kl 0.431762 p99.9 0.768475 p99.99 1.185070 p99.999 1.727047 p99.9999 2.936384
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0375      5.393    143.9x
+  histogram        0.0186      6.400    344.0x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.447   1763.6x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     15.976    650.1x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.1134     42.226    372.3x
+gpu_ms: absmax 0.03747 histogram 0.01861 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.11342
+cpu_ms: absmax 5.3929 histogram 6.4004 smooth 0.0038 mse 14.4473 argmin_mse 0.0018 kl 15.9765 argmin_kl 0.0018 percentile 0.0019 total 42.2262
+  histogram variants (GPU ms): global atomics 1.9904, shared 0.0348, shared + zero trick 0.0369
+hist_ms: global 1.99038 shared 0.03482 zero_trick 0.03686
+== layer 21 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer21_act.bin: images 0 .. 511 of 512, 2097152 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 8.4 MB pinned: pin 0.000522 s, copy 0.000224 s (37.4 GB/s)
+
+checks against the CPU:
+  max: GPU 2.746384, CPU 2.746384
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 532 (expected 532), KL bucket 740 (expected 740)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.746384
+  MSE: bucket 532, T = 0.713416
+  KL: bucket 740, T = 0.993016
+  CPU scores pick: MSE bucket 532, KL bucket 740
+  percentile 99.9000%: bucket 736, T = 0.988323
+  percentile 99.9900%: bucket 977, T = 1.311506
+  percentile 99.9990%: bucket 1411, T = 1.893503
+  percentile 99.9999%: bucket 1843, T = 2.472819
+result: radius 0 first 0 images 512 max 2.746384 mse 0.713416 kl 0.993016 p99.9 0.988323 p99.99 1.311506 p99.999 1.893503 p99.9999 2.472819
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0207      1.796     86.8x
+  histogram        0.0125      1.387    110.9x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0097     15.175   1557.3x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     18.434    750.1x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0921     36.802    399.5x
+gpu_ms: absmax 0.02070 histogram 0.01251 smooth 0.00410 mse 0.00974 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09211
+cpu_ms: absmax 1.7961 histogram 1.3872 smooth 0.0039 mse 15.1748 argmin_mse 0.0018 kl 18.4343 argmin_kl 0.0018 percentile 0.0026 total 36.8025
+  histogram variants (GPU ms): global atomics 0.1898, shared 0.0184, shared + zero trick 0.0184
+hist_ms: global 0.18979 shared 0.01843 zero_trick 0.01843
+== layer 22 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer22_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002612 s, copy 0.001176 s (42.8 GB/s)
+
+checks against the CPU:
+  max: GPU 0.988732, CPU 0.988732
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 524 (expected 524), KL bucket 729 (expected 729)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.988732
+  MSE: bucket 524, T = 0.252976
+  KL: bucket 729, T = 0.352187
+  CPU scores pick: MSE bucket 524, KL bucket 729
+  percentile 99.9000%: bucket 624, T = 0.301737
+  percentile 99.9900%: bucket 792, T = 0.382844
+  percentile 99.9990%: bucket 1017, T = 0.491469
+  percentile 99.9999%: bucket 1475, T = 0.712582
+result: radius 0 first 0 images 512 max 0.988732 mse 0.252976 kl 0.352187 p99.9 0.301737 p99.99 0.382844 p99.999 0.491469 p99.9999 0.712582
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0669     10.784    161.2x
+  histogram        0.0324     14.209    439.2x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.744   1799.8x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     18.037    733.9x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1566     57.784    369.0x
+gpu_ms: absmax 0.06690 histogram 0.03235 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15659
+cpu_ms: absmax 10.7842 histogram 14.2089 smooth 0.0040 mse 14.7437 argmin_mse 0.0019 kl 18.0374 argmin_kl 0.0018 percentile 0.0026 total 57.7844
+  histogram variants (GPU ms): global atomics 4.0404, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.04043 shared 0.06349 zero_trick 0.06758
+== layer 23 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer23_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002314 s, copy 0.001064 s (47.3 GB/s)
+
+checks against the CPU:
+  max: GPU 1.184752, CPU 1.184752
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 532 (expected 532), KL bucket 496 (expected 496)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.184752
+  MSE: bucket 532, T = 0.307758
+  KL: bucket 496, T = 0.287221
+  CPU scores pick: MSE bucket 532, KL bucket 496
+  percentile 99.9000%: bucket 598, T = 0.346517
+  percentile 99.9900%: bucket 859, T = 0.497503
+  percentile 99.9990%: bucket 1212, T = 0.701711
+  percentile 99.9999%: bucket 1669, T = 0.966082
+result: radius 0 first 0 images 512 max 1.184752 mse 0.307758 kl 0.287221 p99.9 0.346517 p99.99 0.497503 p99.999 0.701711 p99.9999 0.966082
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0668     10.770    161.2x
+  histogram        0.0309     15.177    491.5x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.680   1792.0x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.287    784.8x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1550     59.925    386.6x
+gpu_ms: absmax 0.06680 histogram 0.03088 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15502
+cpu_ms: absmax 10.7700 histogram 15.1774 smooth 0.0042 mse 14.6798 argmin_mse 0.0019 kl 19.2871 argmin_kl 0.0018 percentile 0.0027 total 59.9249
+  histogram variants (GPU ms): global atomics 4.6694, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.66944 shared 0.06349 zero_trick 0.06758
+== layer 24 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer24_act.bin: images 0 .. 511 of 512, 2097152 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 8.4 MB pinned: pin 0.000459 s, copy 0.000191 s (43.9 GB/s)
+
+checks against the CPU:
+  max: GPU 2.731533, CPU 2.731533
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 568 (expected 568), KL bucket 809 (expected 809)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.731533
+  MSE: bucket 568, T = 0.757573
+  KL: bucket 809, T = 1.079676
+  CPU scores pick: MSE bucket 568, KL bucket 809
+  percentile 99.9000%: bucket 785, T = 1.048332
+  percentile 99.9900%: bucket 1027, T = 1.371101
+  percentile 99.9990%: bucket 1393, T = 1.859256
+  percentile 99.9999%: bucket 1898, T = 2.532803
+result: radius 0 first 0 images 512 max 2.731533 mse 0.757573 kl 1.079676 p99.9 1.048332 p99.99 1.371101 p99.999 1.859256 p99.9999 2.532803
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0204      1.797     88.3x
+  histogram        0.0140      1.330     94.8x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0101     15.103   1500.7x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     18.881    768.3x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0936     37.120    396.6x
+gpu_ms: absmax 0.02035 histogram 0.01403 smooth 0.00410 mse 0.01006 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09360
+cpu_ms: absmax 1.7968 histogram 1.3301 smooth 0.0037 mse 15.1026 argmin_mse 0.0018 kl 18.8809 argmin_kl 0.0018 percentile 0.0026 total 37.1202
+  histogram variants (GPU ms): global atomics 0.2062, shared 0.0184, shared + zero trick 0.0184
+hist_ms: global 0.20621 shared 0.01843 zero_trick 0.01843
+== layer 25 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer25_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002813 s, copy 0.000959 s (52.5 GB/s)
+
+checks against the CPU:
+  max: GPU 0.651880, CPU 0.651880
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 742 (expected 742), KL bucket 1024 (expected 1024)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.651880
+  MSE: bucket 742, T = 0.236179
+  KL: bucket 1024, T = 0.326099
+  CPU scores pick: MSE bucket 742, KL bucket 1024
+  percentile 99.9000%: bucket 832, T = 0.265144
+  percentile 99.9900%: bucket 1071, T = 0.341218
+  percentile 99.9990%: bucket 1290, T = 0.410926
+  percentile 99.9999%: bucket 1531, T = 0.487637
+result: radius 0 first 0 images 512 max 0.651880 mse 0.236179 kl 0.326099 p99.9 0.265144 p99.99 0.341218 p99.999 0.410926 p99.9999 0.487637
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0663     10.823    163.2x
+  histogram        0.0327     16.321    499.5x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.972   1827.6x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     20.113    818.4x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.1564     62.240    398.1x
+gpu_ms: absmax 0.06634 histogram 0.03267 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15635
+cpu_ms: absmax 10.8235 histogram 16.3209 smooth 0.0043 mse 14.9720 argmin_mse 0.0019 kl 20.1129 argmin_kl 0.0019 percentile 0.0028 total 62.2401
+  histogram variants (GPU ms): global atomics 4.5928, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.59283 shared 0.06349 zero_trick 0.06758
+== layer 26 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer26_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002420 s, copy 0.000950 s (53.0 GB/s)
+
+checks against the CPU:
+  max: GPU 1.091422, CPU 1.091422
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 627 (expected 627), KL bucket 624 (expected 624)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.091422
+  MSE: bucket 627, T = 0.334142
+  KL: bucket 624, T = 0.332809
+  CPU scores pick: MSE bucket 627, KL bucket 624
+  percentile 99.9000%: bucket 634, T = 0.338405
+  percentile 99.9900%: bucket 952, T = 0.507874
+  percentile 99.9990%: bucket 1291, T = 0.688534
+  percentile 99.9999%: bucket 1557, T = 0.830291
+result: radius 0 first 0 images 512 max 1.091422 mse 0.334142 kl 0.332809 p99.9 0.338405 p99.99 0.507874 p99.999 0.688534 p99.9999 0.830291
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0672     10.824    161.2x
+  histogram        0.0321     16.225    505.3x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.036   1835.4x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.962    812.2x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.1566     62.058    396.3x
+gpu_ms: absmax 0.06715 histogram 0.03211 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15661
+cpu_ms: absmax 10.8245 histogram 16.2254 smooth 0.0043 mse 15.0359 argmin_mse 0.0019 kl 19.9615 argmin_kl 0.0019 percentile 0.0029 total 62.0581
+  histogram variants (GPU ms): global atomics 4.8655, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.86549 shared 0.06349 zero_trick 0.06758
+== layer 27 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer27_act.bin: images 0 .. 511 of 512, 2097152 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 8.4 MB pinned: pin 0.000439 s, copy 0.000255 s (32.9 GB/s)
+
+checks against the CPU:
+  max: GPU 2.636093, CPU 2.636093
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 626 (expected 626), KL bucket 897 (expected 897)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.636093
+  MSE: bucket 626, T = 0.805759
+  KL: bucket 897, T = 1.155222
+  CPU scores pick: MSE bucket 626, KL bucket 897
+  percentile 99.9000%: bucket 864, T = 1.113389
+  percentile 99.9900%: bucket 1120, T = 1.442901
+  percentile 99.9990%: bucket 1493, T = 1.923010
+  percentile 99.9999%: bucket 2026, T = 2.609063
+result: radius 0 first 0 images 512 max 2.636093 mse 0.805759 kl 1.155222 p99.9 1.113389 p99.99 1.442901 p99.999 1.923010 p99.9999 2.609063
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0206      1.798     87.2x
+  histogram        0.0138      1.357     98.0x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0099     15.074   1524.5x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.555    795.7x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0935     37.793    404.2x
+gpu_ms: absmax 0.02062 histogram 0.01384 smooth 0.00410 mse 0.00989 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09350
+cpu_ms: absmax 1.7978 histogram 1.3565 smooth 0.0036 mse 15.0743 argmin_mse 0.0018 kl 19.5546 argmin_kl 0.0018 percentile 0.0028 total 37.7933
+  histogram variants (GPU ms): global atomics 0.2103, shared 0.0184, shared + zero trick 0.0184
+hist_ms: global 0.21034 shared 0.01843 zero_trick 0.01843
+== layer 28 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer28_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002960 s, copy 0.000995 s (50.6 GB/s)
+
+checks against the CPU:
+  max: GPU 0.850127, CPU 0.850127
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 546 (expected 546), KL bucket 728 (expected 728)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.850127
+  MSE: bucket 546, T = 0.226645
+  KL: bucket 728, T = 0.302401
+  CPU scores pick: MSE bucket 546, KL bucket 728
+  percentile 99.9000%: bucket 561, T = 0.233287
+  percentile 99.9900%: bucket 765, T = 0.317967
+  percentile 99.9990%: bucket 1019, T = 0.423403
+  percentile 99.9999%: bucket 1357, T = 0.563707
+result: radius 0 first 0 images 512 max 0.850127 mse 0.226645 kl 0.302401 p99.9 0.233287 p99.99 0.317967 p99.999 0.423403 p99.9999 0.563707
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0669     10.752    160.7x
+  histogram        0.0326     17.564    538.9x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.054   1837.6x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     18.149    738.5x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.1568     61.529    392.3x
+gpu_ms: absmax 0.06691 histogram 0.03259 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15685
+cpu_ms: absmax 10.7515 histogram 17.5640 smooth 0.0042 mse 15.0540 argmin_mse 0.0019 kl 18.1489 argmin_kl 0.0018 percentile 0.0026 total 61.5290
+  histogram variants (GPU ms): global atomics 4.9820, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.98195 shared 0.06349 zero_trick 0.06758
+== layer 29 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer29_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002775 s, copy 0.000988 s (50.9 GB/s)
+
+checks against the CPU:
+  max: GPU 1.088085, CPU 1.088085
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 639 (expected 639), KL bucket 376 (expected 376)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.088085
+  MSE: bucket 639, T = 0.339495
+  KL: bucket 376, T = 0.200031
+  CPU scores pick: MSE bucket 639, KL bucket 376
+  percentile 99.9000%: bucket 582, T = 0.309743
+  percentile 99.9900%: bucket 938, T = 0.498883
+  percentile 99.9990%: bucket 1343, T = 0.714055
+  percentile 99.9999%: bucket 1611, T = 0.856442
+result: radius 0 first 0 images 512 max 1.088085 mse 0.339495 kl 0.200031 p99.9 0.309743 p99.99 0.498883 p99.999 0.714055 p99.9999 0.856442
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0668     10.780    161.3x
+  histogram        0.0323     16.617    514.4x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.734   1798.6x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.959    812.1x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.1565     62.101    396.9x
+gpu_ms: absmax 0.06682 histogram 0.03230 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15646
+cpu_ms: absmax 10.7797 histogram 16.6167 smooth 0.0041 mse 14.7342 argmin_mse 0.0019 kl 19.9592 argmin_kl 0.0019 percentile 0.0029 total 62.1007
+  histogram variants (GPU ms): global atomics 4.9723, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.97234 shared 0.06349 zero_trick 0.06758
+== layer 30 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer30_act.bin: images 0 .. 511 of 512, 2097152 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 8.4 MB pinned: pin 0.000448 s, copy 0.000203 s (41.3 GB/s)
+
+checks against the CPU:
+  max: GPU 2.638762, CPU 2.638762
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 658 (expected 658), KL bucket 946 (expected 946)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.638762
+  MSE: bucket 658, T = 0.847805
+  KL: bucket 946, T = 1.219525
+  CPU scores pick: MSE bucket 658, KL bucket 946
+  percentile 99.9000%: bucket 906, T = 1.168631
+  percentile 99.9900%: bucket 1172, T = 1.511361
+  percentile 99.9990%: bucket 1531, T = 1.973917
+  percentile 99.9999%: bucket 2010, T = 2.591089
+result: radius 0 first 0 images 512 max 2.638762 mse 0.847805 kl 1.219525 p99.9 1.168631 p99.99 1.511361 p99.999 1.973917 p99.9999 2.591089
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0205      1.793     87.4x
+  histogram        0.0128      1.382    107.7x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0101     14.934   1483.9x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.781    804.9x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0926     37.902    409.5x
+gpu_ms: absmax 0.02051 histogram 0.01283 smooth 0.00410 mse 0.01006 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09256
+cpu_ms: absmax 1.7932 histogram 1.3825 smooth 0.0040 mse 14.9340 argmin_mse 0.0018 kl 19.7815 argmin_kl 0.0018 percentile 0.0029 total 37.9016
+  histogram variants (GPU ms): global atomics 0.2123, shared 0.0184, shared + zero trick 0.0184
+hist_ms: global 0.21234 shared 0.01843 zero_trick 0.01843
+== layer 31 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer31_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002351 s, copy 0.001317 s (38.2 GB/s)
+
+checks against the CPU:
+  max: GPU 2.552285, CPU 2.552285
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 294 (expected 294), KL bucket 406 (expected 406)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.552285
+  MSE: bucket 294, T = 0.366392
+  KL: bucket 406, T = 0.506594
+  CPU scores pick: MSE bucket 294, KL bucket 406
+  percentile 99.9000%: bucket 330, T = 0.412503
+  percentile 99.9900%: bucket 463, T = 0.578252
+  percentile 99.9990%: bucket 702, T = 0.876102
+  percentile 99.9999%: bucket 1271, T = 1.585208
+result: radius 0 first 0 images 512 max 2.552285 mse 0.366392 kl 0.506594 p99.9 0.412503 p99.99 0.578252 p99.999 0.876102 p99.9999 1.585208
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0667     10.817    162.3x
+  histogram        0.0326     15.722    481.9x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.890   1817.6x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     15.399    626.6x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.1566     56.837    362.9x
+gpu_ms: absmax 0.06666 histogram 0.03262 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15662
+cpu_ms: absmax 10.8169 histogram 15.7215 smooth 0.0042 mse 14.8901 argmin_mse 0.0019 kl 15.3988 argmin_kl 0.0018 percentile 0.0022 total 56.8374
+  histogram variants (GPU ms): global atomics 4.6901, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.69014 shared 0.06349 zero_trick 0.06758
+== layer 32 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer32_act.bin: images 0 .. 511 of 512, 12582912 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 50.3 MB pinned: pin 0.002838 s, copy 0.001150 s (43.8 GB/s)
+
+checks against the CPU:
+  max: GPU 3.464710, CPU 3.464710
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 368 (expected 368), KL bucket 428 (expected 428)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 3.464710
+  MSE: bucket 368, T = 0.622565
+  KL: bucket 428, T = 0.724916
+  CPU scores pick: MSE bucket 368, KL bucket 428
+  percentile 99.9000%: bucket 426, T = 0.722379
+  percentile 99.9900%: bucket 649, T = 1.099640
+  percentile 99.9990%: bucket 934, T = 1.581789
+  percentile 99.9999%: bucket 1425, T = 2.412440
+result: radius 0 first 0 images 512 max 3.464710 mse 0.622565 kl 0.724916 p99.9 0.722379 p99.99 1.099640 p99.999 1.581789 p99.9999 2.412440
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0671     10.768    160.6x
+  histogram        0.0310     15.177    489.0x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.937   1823.4x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     17.450    710.0x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.002      0.2x
+  total            0.1554     58.343    375.3x
+gpu_ms: absmax 0.06706 histogram 0.03104 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.15544
+cpu_ms: absmax 10.7678 histogram 15.1773 smooth 0.0043 mse 14.9372 argmin_mse 0.0020 kl 17.4502 argmin_kl 0.0018 percentile 0.0024 total 58.3429
+  histogram variants (GPU ms): global atomics 4.5532, shared 0.0635, shared + zero trick 0.0676
+hist_ms: global 4.55322 shared 0.06349 zero_trick 0.06758
+== layer 33 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer33_act.bin: images 0 .. 511 of 512, 3145728 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 12.6 MB pinned: pin 0.000617 s, copy 0.000354 s (35.5 GB/s)
+
+checks against the CPU:
+  max: GPU 1.920517, CPU 1.920517
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 574 (expected 574), KL bucket 794 (expected 794)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.920517
+  MSE: bucket 574, T = 0.538270
+  KL: bucket 794, T = 0.745044
+  CPU scores pick: MSE bucket 574, KL bucket 794
+  percentile 99.9000%: bucket 808, T = 0.758642
+  percentile 99.9900%: bucket 1075, T = 1.009022
+  percentile 99.9990%: bucket 1392, T = 1.306289
+  percentile 99.9999%: bucket 1694, T = 1.589491
+result: radius 0 first 0 images 512 max 1.920517 mse 0.538270 kl 0.745044 p99.9 0.758642 p99.99 1.009022 p99.999 1.306289 p99.9999 1.589491
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0250      2.694    107.7x
+  histogram        0.0160      2.071    129.4x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     15.136   1847.6x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.341    787.0x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0984     39.252    399.0x
+gpu_ms: absmax 0.02502 histogram 0.01600 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09837
+cpu_ms: absmax 2.6942 histogram 2.0712 smooth 0.0037 mse 15.1359 argmin_mse 0.0018 kl 19.3408 argmin_kl 0.0018 percentile 0.0025 total 39.2518
+  histogram variants (GPU ms): global atomics 0.2943, shared 0.0225, shared + zero trick 0.0225
+hist_ms: global 0.29426 shared 0.02253 zero_trick 0.02253
+== layer 34 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer34_act.bin: images 0 .. 511 of 512, 18874368 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 75.5 MB pinned: pin 0.003584 s, copy 0.001715 s (44.0 GB/s)
+
+checks against the CPU:
+  max: GPU 0.909717, CPU 0.909717
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 560 (expected 560), KL bucket 720 (expected 720)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.909717
+  MSE: bucket 560, T = 0.248751
+  KL: bucket 720, T = 0.320045
+  CPU scores pick: MSE bucket 560, KL bucket 720
+  percentile 99.9000%: bucket 585, T = 0.260300
+  percentile 99.9900%: bucket 830, T = 0.369128
+  percentile 99.9990%: bucket 1137, T = 0.505497
+  percentile 99.9999%: bucket 1578, T = 0.701388
+result: radius 0 first 0 images 512 max 0.909717 mse 0.248751 kl 0.320045 p99.9 0.260300 p99.99 0.369128 p99.999 0.505497 p99.9999 0.701388
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0937     16.157    172.4x
+  histogram        0.0800     25.387    317.4x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.636   1786.6x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.501    793.5x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.2311     75.691    327.6x
+gpu_ms: absmax 0.09373 histogram 0.07998 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.23106
+cpu_ms: absmax 16.1569 histogram 25.3866 smooth 0.0043 mse 14.6357 argmin_mse 0.0019 kl 19.5007 argmin_kl 0.0019 percentile 0.0029 total 75.6908
+  histogram variants (GPU ms): global atomics 7.2428, shared 0.0881, shared + zero trick 0.0963
+hist_ms: global 7.24275 shared 0.08806 zero_trick 0.09626
+== layer 35 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer35_act.bin: images 0 .. 511 of 512, 18874368 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 75.5 MB pinned: pin 0.003147 s, copy 0.001451 s (52.0 GB/s)
+
+checks against the CPU:
+  max: GPU 1.262985, CPU 1.262985
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 482 (expected 482), KL bucket 248 (expected 248)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.262985
+  MSE: bucket 482, T = 0.297246
+  KL: bucket 248, T = 0.153248
+  CPU scores pick: MSE bucket 482, KL bucket 248
+  percentile 99.9000%: bucket 489, T = 0.302179
+  percentile 99.9900%: bucket 770, T = 0.475470
+  percentile 99.9990%: bucket 1094, T = 0.675278
+  percentile 99.9999%: bucket 1415, T = 0.873236
+result: radius 0 first 0 images 512 max 1.262985 mse 0.297246 kl 0.153248 p99.9 0.302179 p99.99 0.475470 p99.999 0.675278 p99.9999 0.873236
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0929     16.275    175.1x
+  histogram        0.0794     24.484    308.3x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.003   1831.4x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.288    784.8x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.2297     75.060    326.8x
+gpu_ms: absmax 0.09294 histogram 0.07941 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.22970
+cpu_ms: absmax 16.2750 histogram 24.4837 smooth 0.0041 mse 15.0031 argmin_mse 0.0018 kl 19.2882 argmin_kl 0.0019 percentile 0.0025 total 75.0604
+  histogram variants (GPU ms): global atomics 7.3206, shared 0.0891, shared + zero trick 0.0963
+hist_ms: global 7.32058 shared 0.08909 zero_trick 0.09626
+== layer 36 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer36_act.bin: images 0 .. 511 of 512, 3145728 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 12.6 MB pinned: pin 0.000820 s, copy 0.000351 s (35.9 GB/s)
+
+checks against the CPU:
+  max: GPU 1.867392, CPU 1.867392
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 662 (expected 662), KL bucket 922 (expected 922)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.867392
+  MSE: bucket 662, T = 0.603620
+  KL: bucket 922, T = 0.841147
+  CPU scores pick: MSE bucket 662, KL bucket 922
+  percentile 99.9000%: bucket 931, T = 0.849809
+  percentile 99.9900%: bucket 1242, T = 1.133383
+  percentile 99.9990%: bucket 1531, T = 1.396897
+  percentile 99.9999%: bucket 1838, T = 1.676823
+result: radius 0 first 0 images 512 max 1.867392 mse 0.603620 kl 0.841147 p99.9 0.849809 p99.99 1.133383 p99.999 1.396897 p99.9999 1.676823
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0249      2.691    107.9x
+  histogram        0.0155      2.048    132.5x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     15.050   1837.2x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.313    826.5x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0977     40.112    410.4x
+gpu_ms: absmax 0.02493 histogram 0.01546 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09773
+cpu_ms: absmax 2.6906 histogram 2.0482 smooth 0.0036 mse 15.0503 argmin_mse 0.0018 kl 20.3126 argmin_kl 0.0018 percentile 0.0028 total 40.1117
+  histogram variants (GPU ms): global atomics 0.3079, shared 0.0225, shared + zero trick 0.0225
+hist_ms: global 0.30790 shared 0.02253 zero_trick 0.02253
+== layer 37 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer37_act.bin: images 0 .. 511 of 512, 18874368 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 75.5 MB pinned: pin 0.003141 s, copy 0.001410 s (53.5 GB/s)
+
+checks against the CPU:
+  max: GPU 1.051425, CPU 1.051425
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 510 (expected 510), KL bucket 576 (expected 576)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.051425
+  MSE: bucket 510, T = 0.261829
+  KL: bucket 576, T = 0.295970
+  CPU scores pick: MSE bucket 510, KL bucket 576
+  percentile 99.9000%: bucket 484, T = 0.248995
+  percentile 99.9900%: bucket 730, T = 0.375289
+  percentile 99.9990%: bucket 1015, T = 0.521605
+  percentile 99.9999%: bucket 1364, T = 0.700779
+result: radius 0 first 0 images 512 max 1.051425 mse 0.261829 kl 0.295970 p99.9 0.248995 p99.99 0.375289 p99.999 0.521605 p99.9999 0.700779
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0921     16.159    175.4x
+  histogram        0.0796     26.478    332.8x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.678   1791.7x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     18.547    754.7x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.2290     75.872    331.3x
+gpu_ms: absmax 0.09214 histogram 0.07955 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.22904
+cpu_ms: absmax 16.1590 histogram 26.4778 smooth 0.0041 mse 14.6777 argmin_mse 0.0018 kl 18.5471 argmin_kl 0.0018 percentile 0.0025 total 75.8719
+  histogram variants (GPU ms): global atomics 7.5617, shared 0.0881, shared + zero trick 0.0963
+hist_ms: global 7.56168 shared 0.08806 zero_trick 0.09626
+== layer 38 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer38_act.bin: images 0 .. 511 of 512, 18874368 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 75.5 MB pinned: pin 0.004522 s, copy 0.001503 s (50.2 GB/s)
+
+checks against the CPU:
+  max: GPU 1.724112, CPU 1.724112
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 444 (expected 444), KL bucket 147 (expected 147)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.724112
+  MSE: bucket 444, T = 0.373782
+  KL: bucket 147, T = 0.124173
+  CPU scores pick: MSE bucket 444, KL bucket 147
+  percentile 99.9000%: bucket 359, T = 0.303066
+  percentile 99.9900%: bucket 639, T = 0.538785
+  percentile 99.9990%: bucket 1021, T = 0.860372
+  percentile 99.9999%: bucket 1526, T = 1.285507
+result: radius 0 first 0 images 512 max 1.724112 mse 0.373782 kl 0.124173 p99.9 0.303066 p99.99 0.538785 p99.999 0.860372 p99.9999 1.285507
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0923     16.199    175.6x
+  histogram        0.0793     25.641    323.5x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     14.993   1830.2x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     18.421    749.5x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.2289     75.264    328.9x
+gpu_ms: absmax 0.09226 histogram 0.07926 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.22886
+cpu_ms: absmax 16.1993 histogram 25.6406 smooth 0.0043 mse 14.9928 argmin_mse 0.0020 kl 18.4206 argmin_kl 0.0019 percentile 0.0025 total 75.2639
+  histogram variants (GPU ms): global atomics 7.5510, shared 0.0881, shared + zero trick 0.0963
+hist_ms: global 7.55098 shared 0.08806 zero_trick 0.09626
+== layer 39 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer39_act.bin: images 0 .. 511 of 512, 3145728 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 12.6 MB pinned: pin 0.000745 s, copy 0.000294 s (42.8 GB/s)
+
+checks against the CPU:
+  max: GPU 2.201056, CPU 2.201056
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 626 (expected 626), KL bucket 882 (expected 882)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.201056
+  MSE: bucket 626, T = 0.672784
+  KL: bucket 882, T = 0.948453
+  CPU scores pick: MSE bucket 626, KL bucket 882
+  percentile 99.9000%: bucket 890, T = 0.957588
+  percentile 99.9900%: bucket 1204, T = 1.295055
+  percentile 99.9990%: bucket 1510, T = 1.623923
+  percentile 99.9999%: bucket 1791, T = 1.925924
+result: radius 0 first 0 images 512 max 2.201056 mse 0.672784 kl 0.948453 p99.9 0.957588 p99.99 1.295055 p99.999 1.623923 p99.9999 1.925924
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0247      2.696    109.4x
+  histogram        0.0147      2.149    145.8x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.363   1875.3x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.336    827.5x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0967     40.554    419.2x
+gpu_ms: absmax 0.02466 histogram 0.01474 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09674
+cpu_ms: absmax 2.6963 histogram 2.1490 smooth 0.0040 mse 15.3625 argmin_mse 0.0018 kl 20.3355 argmin_kl 0.0018 percentile 0.0028 total 40.5538
+  histogram variants (GPU ms): global atomics 0.3066, shared 0.0225, shared + zero trick 0.0225
+hist_ms: global 0.30659 shared 0.02253 zero_trick 0.02253
+== layer 40 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer40_act.bin: images 0 .. 511 of 512, 18874368 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 75.5 MB pinned: pin 0.003485 s, copy 0.001510 s (50.0 GB/s)
+
+checks against the CPU:
+  max: GPU 1.208313, CPU 1.208313
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 606 (expected 606), KL bucket 816 (expected 816)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.208313
+  MSE: bucket 606, T = 0.357538
+  KL: bucket 816, T = 0.481732
+  CPU scores pick: MSE bucket 606, KL bucket 816
+  percentile 99.9000%: bucket 565, T = 0.333938
+  percentile 99.9900%: bucket 861, T = 0.508577
+  percentile 99.9990%: bucket 1260, T = 0.743985
+  percentile 99.9999%: bucket 1707, T = 1.007714
+result: radius 0 first 0 images 512 max 1.208313 mse 0.357538 kl 0.481732 p99.9 0.333938 p99.99 0.508577 p99.999 0.743985 p99.9999 1.007714
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0933     16.242    174.1x
+  histogram        0.0795     27.043    340.0x
+  smooth           0.0041      0.004      1.1x
+  mse              0.0082     14.617   1784.3x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.892    809.4x
+  argmin_kl        0.0041      0.002      0.5x
+  percentile       0.0123      0.003      0.2x
+  total            0.2302     77.805    338.0x
+gpu_ms: absmax 0.09328 histogram 0.07954 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.23016
+cpu_ms: absmax 16.2418 histogram 27.0434 smooth 0.0043 mse 14.6169 argmin_mse 0.0019 kl 19.8919 argmin_kl 0.0019 percentile 0.0028 total 77.8049
+  histogram variants (GPU ms): global atomics 7.6528, shared 0.0881, shared + zero trick 0.0963
+hist_ms: global 7.65282 shared 0.08806 zero_trick 0.09626
+== layer 41 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer41_act.bin: images 0 .. 511 of 512, 4718592 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 18.9 MB pinned: pin 0.000929 s, copy 0.000442 s (42.7 GB/s)
+
+checks against the CPU:
+  max: GPU 2.730420, CPU 2.730420
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 444 (expected 444), KL bucket 213 (expected 213)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 2.730420
+  MSE: bucket 444, T = 0.591946
+  KL: bucket 213, T = 0.284641
+  CPU scores pick: MSE bucket 444, KL bucket 213
+  percentile 99.9000%: bucket 411, T = 0.549284
+  percentile 99.9900%: bucket 818, T = 1.091901
+  percentile 99.9990%: bucket 1295, T = 1.727844
+  percentile 99.9999%: bucket 1917, T = 2.557102
+result: radius 0 first 0 images 512 max 2.730420 mse 0.591946 kl 0.284641 p99.9 0.549284 p99.99 1.091901 p99.999 1.727844 p99.9999 2.557102
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0367      4.026    109.6x
+  histogram        0.0168      5.321    315.8x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.898   1818.6x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     17.876    727.4x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.1109     42.130    379.9x
+gpu_ms: absmax 0.03672 histogram 0.01685 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.11091
+cpu_ms: absmax 4.0259 histogram 5.3207 smooth 0.0036 mse 14.8982 argmin_mse 0.0018 kl 17.8759 argmin_kl 0.0018 percentile 0.0024 total 42.1301
+  histogram variants (GPU ms): global atomics 1.6398, shared 0.0266, shared + zero trick 0.0307
+hist_ms: global 1.63976 shared 0.02662 zero_trick 0.03072
+== layer 42 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer42_act.bin: images 0 .. 511 of 512, 1310720 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 5.2 MB pinned: pin 0.000396 s, copy 0.000149 s (35.1 GB/s)
+
+checks against the CPU:
+  max: GPU 1.031246, CPU 1.031246
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 667 (expected 667), KL bucket 888 (expected 888)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.031246
+  MSE: bucket 667, T = 0.335860
+  KL: bucket 888, T = 0.447393
+  CPU scores pick: MSE bucket 667, KL bucket 888
+  percentile 99.9000%: bucket 959, T = 0.483396
+  percentile 99.9900%: bucket 1308, T = 0.659131
+  percentile 99.9990%: bucket 1690, T = 0.851483
+  percentile 99.9999%: bucket 1975, T = 0.994991
+result: radius 0 first 0 images 512 max 1.031246 mse 0.335860 kl 0.447393 p99.9 0.483396 p99.99 0.659131 p99.999 0.851483 p99.9999 0.994991
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0174      1.122     64.6x
+  histogram        0.0124      0.831     67.0x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0098     15.106   1535.2x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.063    816.4x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0888     37.132    418.3x
+gpu_ms: absmax 0.01738 histogram 0.01240 smooth 0.00410 mse 0.00984 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.08877
+cpu_ms: absmax 1.1221 histogram 0.8309 smooth 0.0036 mse 15.1060 argmin_mse 0.0018 kl 20.0631 argmin_kl 0.0018 percentile 0.0030 total 37.1322
+  histogram variants (GPU ms): global atomics 0.1215, shared 0.0143, shared + zero trick 0.0143
+hist_ms: global 0.12147 shared 0.01434 zero_trick 0.01434
+== layer 43 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer43_act.bin: images 0 .. 511 of 512, 7864320 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 31.5 MB pinned: pin 0.001651 s, copy 0.000602 s (52.2 GB/s)
+
+checks against the CPU:
+  max: GPU 0.713324, CPU 0.713324
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 570 (expected 570), KL bucket 696 (expected 696)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.713324
+  MSE: bucket 570, T = 0.198533
+  KL: bucket 696, T = 0.242593
+  CPU scores pick: MSE bucket 570, KL bucket 696
+  percentile 99.9000%: bucket 684, T = 0.238587
+  percentile 99.9900%: bucket 946, T = 0.329843
+  percentile 99.9990%: bucket 1246, T = 0.434333
+  percentile 99.9999%: bucket 1555, T = 0.541959
+result: radius 0 first 0 images 512 max 0.713324 mse 0.198533 kl 0.242593 p99.9 0.238587 p99.99 0.329843 p99.999 0.434333 p99.9999 0.541959
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0520      6.815    130.9x
+  histogram        0.0226      8.032    354.8x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     15.128   1846.6x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.244    783.0x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1320     49.229    372.9x
+gpu_ms: absmax 0.05205 histogram 0.02264 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.13203
+cpu_ms: absmax 6.8148 histogram 8.0318 smooth 0.0038 mse 15.1277 argmin_mse 0.0018 kl 19.2442 argmin_kl 0.0018 percentile 0.0027 total 49.2287
+  histogram variants (GPU ms): global atomics 2.4502, shared 0.0430, shared + zero trick 0.0471
+hist_ms: global 2.45019 shared 0.04301 zero_trick 0.04710
+== layer 44 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer44_act.bin: images 0 .. 511 of 512, 7864320 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 31.5 MB pinned: pin 0.001733 s, copy 0.000604 s (52.1 GB/s)
+
+checks against the CPU:
+  max: GPU 1.417409, CPU 1.417409
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 304 (expected 304), KL bucket 308 (expected 308)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.417409
+  MSE: bucket 304, T = 0.210397
+  KL: bucket 308, T = 0.213511
+  CPU scores pick: MSE bucket 304, KL bucket 308
+  percentile 99.9000%: bucket 353, T = 0.245001
+  percentile 99.9900%: bucket 565, T = 0.391725
+  percentile 99.9990%: bucket 816, T = 0.565441
+  percentile 99.9999%: bucket 1145, T = 0.793140
+result: radius 0 first 0 images 512 max 1.417409 mse 0.210397 kl 0.213511 p99.9 0.245001 p99.99 0.391725 p99.999 0.565441 p99.9999 0.793140
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0515      6.726    130.7x
+  histogram        0.0214      8.546    399.8x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.971   1827.5x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     16.297    663.1x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.1x
+  total            0.1302     46.549    357.5x
+gpu_ms: absmax 0.05147 histogram 0.02138 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.13019
+cpu_ms: absmax 6.7265 histogram 8.5458 smooth 0.0038 mse 14.9707 argmin_mse 0.0018 kl 16.2968 argmin_kl 0.0018 percentile 0.0018 total 46.5491
+  histogram variants (GPU ms): global atomics 2.8328, shared 0.0430, shared + zero trick 0.0471
+hist_ms: global 2.83275 shared 0.04301 zero_trick 0.04710
+== layer 45 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer45_act.bin: images 0 .. 511 of 512, 1310720 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 5.2 MB pinned: pin 0.000324 s, copy 0.000163 s (32.1 GB/s)
+
+checks against the CPU:
+  max: GPU 1.405058, CPU 1.405058
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 610 (expected 610), KL bucket 844 (expected 844)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.405058
+  MSE: bucket 610, T = 0.418499
+  KL: bucket 844, T = 0.579381
+  CPU scores pick: MSE bucket 610, KL bucket 844
+  percentile 99.9000%: bucket 868, T = 0.596189
+  percentile 99.9900%: bucket 1168, T = 0.802008
+  percentile 99.9990%: bucket 1492, T = 1.024293
+  percentile 99.9999%: bucket 1854, T = 1.272648
+result: radius 0 first 0 images 512 max 1.405058 mse 0.418499 kl 0.579381 p99.9 0.596189 p99.99 0.802008 p99.999 1.024293 p99.9999 1.272648
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0172      1.122     65.1x
+  histogram        0.0128      0.874     68.1x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0101     15.264   1516.7x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.331    786.6x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0893     36.602    409.9x
+gpu_ms: absmax 0.01725 histogram 0.01283 smooth 0.00410 mse 0.01006 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.08930
+cpu_ms: absmax 1.1221 histogram 0.8741 smooth 0.0040 mse 15.2640 argmin_mse 0.0018 kl 19.3314 argmin_kl 0.0018 percentile 0.0027 total 36.6018
+  histogram variants (GPU ms): global atomics 0.1249, shared 0.0143, shared + zero trick 0.0143
+hist_ms: global 0.12493 shared 0.01434 zero_trick 0.01434
+== layer 46 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer46_act.bin: images 0 .. 511 of 512, 7864320 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 31.5 MB pinned: pin 0.001476 s, copy 0.000791 s (39.8 GB/s)
+
+checks against the CPU:
+  max: GPU 0.693683, CPU 0.693683
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 630 (expected 630), KL bucket 784 (expected 784)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.693683
+  MSE: bucket 630, T = 0.213389
+  KL: bucket 784, T = 0.265720
+  CPU scores pick: MSE bucket 630, KL bucket 784
+  percentile 99.9000%: bucket 717, T = 0.243196
+  percentile 99.9900%: bucket 1050, T = 0.355987
+  percentile 99.9990%: bucket 1389, T = 0.470811
+  percentile 99.9999%: bucket 1710, T = 0.579537
+result: radius 0 first 0 images 512 max 0.693683 mse 0.213389 kl 0.265720 p99.9 0.243196 p99.99 0.355987 p99.999 0.470811 p99.9999 0.579537
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0519      6.727    129.6x
+  histogram        0.0228      8.895    389.9x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.968   1827.2x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.073    816.8x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1321     50.673    383.7x
+gpu_ms: absmax 0.05190 histogram 0.02282 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.13206
+cpu_ms: absmax 6.7269 histogram 8.8950 smooth 0.0038 mse 14.9681 argmin_mse 0.0018 kl 20.0728 argmin_kl 0.0018 percentile 0.0027 total 50.6729
+  histogram variants (GPU ms): global atomics 2.7015, shared 0.0430, shared + zero trick 0.0471
+hist_ms: global 2.70152 shared 0.04301 zero_trick 0.04710
+== layer 47 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer47_act.bin: images 0 .. 511 of 512, 7864320 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 31.5 MB pinned: pin 0.001895 s, copy 0.000902 s (34.9 GB/s)
+
+checks against the CPU:
+  max: GPU 1.170348, CPU 1.170348
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 490 (expected 490), KL bucket 344 (expected 344)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.170348
+  MSE: bucket 490, T = 0.280015
+  KL: bucket 344, T = 0.196868
+  CPU scores pick: MSE bucket 490, KL bucket 344
+  percentile 99.9000%: bucket 489, T = 0.280015
+  percentile 99.9900%: bucket 859, T = 0.491455
+  percentile 99.9990%: bucket 1361, T = 0.778327
+  percentile 99.9999%: bucket 1784, T = 1.020054
+result: radius 0 first 0 images 512 max 1.170348 mse 0.280015 kl 0.196868 p99.9 0.280015 p99.99 0.491455 p99.999 0.778327 p99.9999 1.020054
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0506      6.723    133.0x
+  histogram        0.0212      9.215    435.3x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.996   1830.6x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.173    780.1x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.002      0.2x
+  total            0.1291     50.116    388.3x
+gpu_ms: absmax 0.05056 histogram 0.02117 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.12907
+cpu_ms: absmax 6.7226 histogram 9.2153 smooth 0.0038 mse 14.9962 argmin_mse 0.0018 kl 19.1725 argmin_kl 0.0018 percentile 0.0023 total 50.1163
+  histogram variants (GPU ms): global atomics 2.9069, shared 0.0430, shared + zero trick 0.0471
+hist_ms: global 2.90690 shared 0.04301 zero_trick 0.04710
+== layer 48 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer48_act.bin: images 0 .. 511 of 512, 1310720 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 5.2 MB pinned: pin 0.000373 s, copy 0.000139 s (37.6 GB/s)
+
+checks against the CPU:
+  max: GPU 1.657654, CPU 1.657654
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 653 (expected 653), KL bucket 953 (expected 953)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.657654
+  MSE: bucket 653, T = 0.528539
+  KL: bucket 953, T = 0.771764
+  CPU scores pick: MSE bucket 653, KL bucket 953
+  percentile 99.9000%: bucket 941, T = 0.762456
+  percentile 99.9900%: bucket 1280, T = 1.036843
+  percentile 99.9990%: bucket 1675, T = 1.356557
+  percentile 99.9999%: bucket 2006, T = 1.624469
+result: radius 0 first 0 images 512 max 1.657654 mse 0.528539 kl 0.771764 p99.9 0.762456 p99.99 1.036843 p99.999 1.356557 p99.9999 1.624469
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0174      1.123     64.6x
+  histogram        0.0126      0.890     70.8x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0101     15.143   1502.3x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.926    810.8x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0892     37.091    416.0x
+gpu_ms: absmax 0.01738 histogram 0.01256 smooth 0.00410 mse 0.01008 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.08917
+cpu_ms: absmax 1.1225 histogram 0.8897 smooth 0.0035 mse 15.1428 argmin_mse 0.0018 kl 19.9258 argmin_kl 0.0018 percentile 0.0031 total 37.0910
+  histogram variants (GPU ms): global atomics 0.1249, shared 0.0143, shared + zero trick 0.0143
+hist_ms: global 0.12493 shared 0.01434 zero_trick 0.01434
+== layer 49 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer49_act.bin: images 0 .. 511 of 512, 7864320 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 31.5 MB pinned: pin 0.001733 s, copy 0.000609 s (51.6 GB/s)
+
+checks against the CPU:
+  max: GPU 0.748320, CPU 0.748320
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 669 (expected 669), KL bucket 840 (expected 840)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.748320
+  MSE: bucket 669, T = 0.244446
+  KL: bucket 840, T = 0.307111
+  CPU scores pick: MSE bucket 669, KL bucket 840
+  percentile 99.9000%: bucket 696, T = 0.254677
+  percentile 99.9900%: bucket 1070, T = 0.391333
+  percentile 99.9990%: bucket 1450, T = 0.530182
+  percentile 99.9999%: bucket 1811, T = 0.662088
+result: radius 0 first 0 images 512 max 0.748320 mse 0.244446 kl 0.307111 p99.9 0.254677 p99.99 0.391333 p99.999 0.530182 p99.9999 0.662088
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0515      6.700    130.1x
+  histogram        0.0217     10.162    467.7x
+  smooth           0.0041      0.004      0.9x
+  mse              0.0082     14.676   1791.5x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     20.375    829.0x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1306     51.923    397.6x
+gpu_ms: absmax 0.05150 histogram 0.02173 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.13058
+cpu_ms: absmax 6.7001 histogram 10.1624 smooth 0.0037 mse 14.6761 argmin_mse 0.0018 kl 20.3746 argmin_kl 0.0018 percentile 0.0027 total 51.9231
+  histogram variants (GPU ms): global atomics 2.9880, shared 0.0430, shared + zero trick 0.0471
+hist_ms: global 2.98803 shared 0.04301 zero_trick 0.04710
+== layer 50 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer50_act.bin: images 0 .. 511 of 512, 7864320 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 31.5 MB pinned: pin 0.001725 s, copy 0.000929 s (33.9 GB/s)
+
+checks against the CPU:
+  max: GPU 1.135390, CPU 1.135390
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 547 (expected 547), KL bucket 237 (expected 237)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 1.135390
+  MSE: bucket 547, T = 0.303251
+  KL: bucket 237, T = 0.131668
+  CPU scores pick: MSE bucket 547, KL bucket 237
+  percentile 99.9000%: bucket 528, T = 0.293272
+  percentile 99.9900%: bucket 911, T = 0.505603
+  percentile 99.9990%: bucket 1322, T = 0.733457
+  percentile 99.9999%: bucket 1779, T = 0.986813
+result: radius 0 first 0 images 512 max 1.135390 mse 0.303251 kl 0.131668 p99.9 0.293272 p99.99 0.505603 p99.999 0.733457 p99.9999 0.986813
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0514      6.783    132.0x
+  histogram        0.0222      9.527    429.6x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0082     15.104   1843.8x
+  argmin_mse       0.0041      0.002      0.5x
+  kl               0.0246     19.586    797.0x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.1309     51.011    389.7x
+gpu_ms: absmax 0.05138 histogram 0.02218 smooth 0.00410 mse 0.00819 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.13090
+cpu_ms: absmax 6.7827 histogram 9.5271 smooth 0.0039 mse 15.1045 argmin_mse 0.0019 kl 19.5861 argmin_kl 0.0018 percentile 0.0026 total 51.0106
+  histogram variants (GPU ms): global atomics 2.9164, shared 0.0430, shared + zero trick 0.0471
+hist_ms: global 2.91635 shared 0.04301 zero_trick 0.04710
+== layer 51 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer51_act.bin: images 0 .. 511 of 512, 2621440 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 10.5 MB pinned: pin 0.000703 s, copy 0.000245 s (42.7 GB/s)
+
+checks against the CPU:
+  max: GPU 0.529847, CPU 0.529847
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 584 (expected 584), KL bucket 830 (expected 830)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.529847
+  MSE: bucket 584, T = 0.151089
+  KL: bucket 830, T = 0.214862
+  CPU scores pick: MSE bucket 584, KL bucket 830
+  percentile 99.9000%: bucket 818, T = 0.211887
+  percentile 99.9900%: bucket 1058, T = 0.273979
+  percentile 99.9990%: bucket 1372, T = 0.355215
+  percentile 99.9999%: bucket 1861, T = 0.481726
+result: radius 0 first 0 images 512 max 0.529847 mse 0.151089 kl 0.214862 p99.9 0.211887 p99.99 0.273979 p99.999 0.355215 p99.9999 0.481726
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0240      2.244     93.4x
+  histogram        0.0140      1.769    126.1x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0098     15.185   1543.2x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0246     19.159    779.6x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.003      0.2x
+  total            0.0970     38.367    395.4x
+gpu_ms: absmax 0.02402 histogram 0.01403 smooth 0.00410 mse 0.00984 argmin_mse 0.00410 kl 0.02458 argmin_kl 0.00410 percentile 0.01229 total 0.09704
+cpu_ms: absmax 2.2439 histogram 1.7690 smooth 0.0040 mse 15.1851 argmin_mse 0.0018 kl 19.1585 argmin_kl 0.0018 percentile 0.0026 total 38.3667
+  histogram variants (GPU ms): global atomics 0.2862, shared 0.0205, shared + zero trick 0.0205
+hist_ms: global 0.28621 shared 0.02048 zero_trick 0.02048
+== layer 52 bits 4
+NVIDIA RTX PRO 5000 Blackwell: 110 SMs, shared memory 48 KB (opt-in 99 KB)
+data/mobilenetv2/layer52_act.bin: images 0 .. 511 of 512, 655360 values, smoothing radius 0
+grid 660 blocks of 256 for absmax and histogram
+caches flushed before every run: GPU L2 96 MB, CPU L3 45 MB
+upload 2.6 MB pinned: pin 0.000214 s, copy 0.000088 s (29.7 GB/s)
+
+checks against the CPU:
+  max: GPU 0.920971, CPU 0.920971
+  histogram: 0 / 0 / 0 buckets differ (global / shared / zero trick)
+  smooth: 0 buckets differ
+  mse: 0 candidates differ
+  kl: 0 candidates differ
+  argmin: MSE bucket 1202 (expected 1202), KL bucket 1248 (expected 1248)
+  percentile: 0 of 4 buckets differ
+
+cutoffs:
+  max: T = 0.920971
+  MSE: bucket 1202, T = 0.540531
+  KL: bucket 1248, T = 0.561441
+  CPU scores pick: MSE bucket 1202, KL bucket 1248
+  percentile 99.9000%: bucket 1491, T = 0.670941
+  percentile 99.9900%: bucket 1735, T = 0.780667
+  percentile 99.9990%: bucket 1916, T = 0.862061
+  percentile 99.9999%: bucket 2047, T = 0.920971
+result: radius 0 first 0 images 512 max 0.920971 mse 0.540531 kl 0.561441 p99.9 0.670941 p99.99 0.780667 p99.999 0.862061 p99.9999 0.920971
+
+timing: median of 20 GPU and 20 CPU runs, each after 1 warm-up, caches flushed before each run
+  step             GPU ms     CPU ms   speedup
+  absmax           0.0140      0.559     39.9x
+  histogram        0.0110      0.447     40.6x
+  smooth           0.0041      0.004      1.0x
+  mse              0.0102     15.126   1477.1x
+  argmin_mse       0.0041      0.002      0.4x
+  kl               0.0225     21.936    973.7x
+  argmin_kl        0.0041      0.002      0.4x
+  percentile       0.0123      0.004      0.3x
+  total            0.0824     38.079    462.3x
+gpu_ms: absmax 0.01402 histogram 0.01101 smooth 0.00410 mse 0.01024 argmin_mse 0.00410 kl 0.02253 argmin_kl 0.00410 percentile 0.01229 total 0.08237
+cpu_ms: absmax 0.5592 histogram 0.4470 smooth 0.0039 mse 15.1257 argmin_mse 0.0018 kl 21.9364 argmin_kl 0.0018 percentile 0.0035 total 38.0793
+  histogram variants (GPU ms): global atomics 0.0956, shared 0.0102, shared + zero trick 0.0123
+hist_ms: global 0.09565 shared 0.01024 zero_trick 0.01229

@@ -6,7 +6,7 @@
 #include <cuda_runtime.h>
 #include <cub/block/block_scan.cuh>
 
-#include "calib_common.h" // NBINS, NCANDIDATES, LEVELS
+#include "calib_common.h" // NBINS, NCANDIDATES, LEVELS, CALIB_QMAX
 
 // Order for one layer:
 //   absmax -> histogram -> smooth (optional) -> KL, MSE -> argmin for each
@@ -162,10 +162,10 @@ __global__ void smooth_kernel(const unsigned* d_hist, const float* d_weights, in
 
 // One block per candidate; treat bin 0 as bin 1 and only q == 0 as eps.
 // total = outliers + in-range sum after that fix. Launch: <<<NCANDIDATES, 256>>>
-// Measures the information lost by clipping at bin i and using 128 levels.
-// Candidate: i = 128 + blockIdx.x.
+// Measures the information lost by clipping at bin i and using LEVELS levels.
+// Candidate: i = LEVELS + blockIdx.x.
 //   1. outliers = sum of bins i .. 2047, using block_reduce_sum.
-//   2. Threads 0 .. 127 each own one group. Bin j is in group j * 128 / i. Sum the
+//   2. Threads 0 .. LEVELS - 1 each own one group. Bin j is in group j * LEVELS / i. Sum the
 //      group's bins into s_gsum and count its non-empty bins into s_gnz.
 //   3. __syncthreads.
 //   4. q_total = block sum of s_gsum, then total = outliers + q_total.
@@ -174,27 +174,27 @@ __global__ void smooth_kernel(const unsigned* d_hist, const float* d_weights, in
 //        q = 0 for an empty bin, else s_gsum[g] / s_gnz[g] / q_total.
 //        If q == 0, use eps. Add p * log(p / q).
 //   6. block_reduce_sum, then thread 0 writes d_score[blockIdx.x].
-// Threads 128 .. 255 have no group in step 2 but must still reach every barrier.
+// Threads LEVELS .. 255 have no group in step 2 but must still reach every barrier.
 
 // Bucket j for KL: bucket 0 reads bucket 1's count (the zero fix).
 __device__ float kl_bin(const float* h, int j) { return h[j == 0 ? 1 : j]; }
 
 __global__ void kl_kernel(const float* d_smooth, float* d_score) {
-    __shared__ float s_gsum[128];
-    __shared__ int s_gnz[128];
+    __shared__ float s_gsum[LEVELS];
+    __shared__ int s_gnz[LEVELS];
     __shared__ float s_red[32];
-    const int i = 128 + blockIdx.x; // histogram bucket to cut off at, 128 .. 2048
+    const int i = LEVELS + blockIdx.x; // histogram bucket to cut off at, LEVELS .. 2048
 
     // 1. Values past the cut
     float part = 0.0f;
     for (int j = i + threadIdx.x; j < NBINS; j += blockDim.x) part += d_smooth[j];
     const float outliers = block_reduce_sum(part, s_red);
 
-    // 2. Thread g sums group g. The + 127 rounds up, so bucket j lands in group j * 128 / i
-    if (threadIdx.x < 128) {
+    // 2. Thread g sums group g. The + CALIB_QMAX rounds up, so bucket j lands in group j * LEVELS / i
+    if (threadIdx.x < LEVELS) {
         const int g = threadIdx.x;
-        const int lo = (g * i + 127) / 128;       // first bucket in group g
-        const int hi = ((g + 1) * i + 127) / 128; // one past the last
+        const int lo = (g * i + CALIB_QMAX) / LEVELS;       // first bucket in group g
+        const int hi = ((g + 1) * i + CALIB_QMAX) / LEVELS; // one past the last
         float sum = 0.0f;
         int nz = 0;
         for (int j = lo; j < hi; ++j) {
@@ -209,7 +209,7 @@ __global__ void kl_kernel(const float* d_smooth, float* d_score) {
     __syncthreads();
 
     // 4. Totals. Threads without a group add 0
-    const float q_total = block_reduce_sum(threadIdx.x < 128 ? s_gsum[threadIdx.x] : 0.0f, s_red);
+    const float q_total = block_reduce_sum(threadIdx.x < LEVELS ? s_gsum[threadIdx.x] : 0.0f, s_red);
     const float total = outliers + q_total;
 
     // 5. KL terms for my share of buckets 0 .. i - 1
@@ -219,7 +219,7 @@ __global__ void kl_kernel(const float* d_smooth, float* d_score) {
         const float h = kl_bin(d_smooth, j);
         const float p = (h + (j == i - 1 ? outliers : 0.0f)) / total; // last bucket gets the clipped values
         if (p == 0.0f) continue;                                      // empty in P adds nothing
-        const int g = j * 128 / i;
+        const int g = j * LEVELS / i;
         float q = (h != 0.0f) ? s_gsum[g] / s_gnz[g] / q_total : 0.0f; // group count spread evenly
         if (q == 0.0f) q = eps;
         kl += p * logf(p / q);
@@ -232,25 +232,25 @@ __global__ void kl_kernel(const float* d_smooth, float* d_score) {
 
 // One block per candidate, T = i * width. Launch: <<<NCANDIDATES, 256>>>
 // Measures the average squared error from rounding and clipping at T.
-//   1. s = T / 127.
+//   1. s = T / CALIB_QMAX.
 //   2. Each thread loops over its share of all NBINS bins:
 //        c = (j + 0.5) * width, the bin center.
-//        qv = s * min(round(c / s), 127).
+//        qv = s * min(round(c / s), CALIB_QMAX).
 //        err += bin j * (c - qv)^2.
 //   3. block_reduce_sum, then divide by total.
 //   4. Thread 0 writes d_score[blockIdx.x].
 __global__ void mse_kernel(const float* d_smooth, const float width, const float total, float* d_score) {
     __shared__ float s_red[32];
     // Each block does one cutoff candidate
-    const unsigned i = 128 + blockIdx.x; // histogram bucket num to cutoff at from 128-2048
+    const unsigned i = LEVELS + blockIdx.x; // histogram bucket num to cutoff at from LEVELS-2048
     const float T = static_cast<float>(i) * width; // The cutoff value
-    const float s = T/127.0f; // Gap between quantize levels
+    const float s = T / CALIB_QMAX; // Gap between quantize levels
 
     float err = 0.0f; // The error for thread
     // Split 2048 histogram buckets amongst threads per block
     for (unsigned bucket = threadIdx.x; bucket < NBINS; bucket += blockDim.x) {
         const float c = (static_cast<float>(bucket)+0.5f) * width; // middle of bucket
-        const float qv = s * fminf(roundf(c/s), 127.f); // nearest quant level
+        const float qv = s * fminf(roundf(c/s), static_cast<float>(CALIB_QMAX)); // nearest quant level
         const float d = c - qv; // error bucket - nearest quant level
         err += d_smooth[bucket] * d * d; // Count per histogram bucket * error^2 for total squared error for this candidate
     }
@@ -305,7 +305,7 @@ __global__ void percentile_kernel(const unsigned* d_hist, unsigned total, const 
 //   3. Lane 0 writes the warp's pair to shared memory.
 //   4. __syncthreads.
 //   5. One thread picks the best pair and writes d_best.
-// Then on the host: i = 128 + d_best, T = (i + 0.5) * width for KL, i * width for MSE.
+// Then on the host: i = LEVELS + d_best, T = (i + 0.5) * width for KL, i * width for MSE.
 __global__ void argmin_kernel(const float* d_score, int count, int* d_best) {
     __shared__ float s_score[32];
     __shared__ int s_pos[32];

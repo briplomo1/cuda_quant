@@ -4,6 +4,7 @@
   python3 prepare.py                                 # export ResNet-20 to data/ (gitignored)
   python3 prepare.py --model mobilenetv2             # export MobileNetV2 to data/mobilenetv2/
   python3 prepare.py --eval data/thresholds.txt      # accuracy with INT8 inputs
+                     [--bits 4]                      # or INT4 inputs (|q| <= 7)
                      [--predictions out.npy]         # also save each test image's predicted class
 
 Binary files: int32 ndim, int32 dims, then raw float32.
@@ -181,6 +182,7 @@ parser.add_argument("--dir", default=str(Path(__file__).resolve().parent / "data
 parser.add_argument("--model", choices=sorted(MODELS), default="resnet20")
 parser.add_argument("--images", type=int, default=512)
 parser.add_argument("--eval", help="thresholds.txt to evaluate instead of exporting")
+parser.add_argument("--bits", type=int, default=8, help="with --eval: activation bits")
 parser.add_argument("--predictions", help="with --eval: save each test image's predicted class here (.npy)")
 args = parser.parse_args()
 
@@ -199,15 +201,16 @@ if args.eval:
     thresholds = [float(v) for v in Path(args.eval).expanduser().read_text().split()]
     if len(thresholds) != len(layers):
         raise SystemExit(f"{args.eval}: {len(thresholds)} thresholds for {len(layers)} layers")
+    qmax = 2 ** (args.bits - 1) - 1 # 127 for INT8, 7 for INT4
     for layer, t in zip(layers, thresholds):
         if t > 0:
-            s = t / 127
+            s = t / qmax
             layer.register_forward_pre_hook(
-                lambda _m, x, s=s: (torch.clamp(torch.round(x[0] / s), -127, 127) * s,))
+                lambda _m, x, s=s: (torch.clamp(torch.round(x[0] / s), -qmax, qmax) * s,))
     pred = predictions(model, test_set, device)
     if args.predictions:
         np.save(args.predictions, pred.astype(np.int8))
-    print(f"accuracy with INT8 activations: {accuracy(pred, test_set):.2f}%")
+    print(f"accuracy with INT{args.bits} activations: {accuracy(pred, test_set):.2f}%")
 else:
     print(f"FP32 accuracy: {accuracy(predictions(model, test_set, device), test_set):.2f}% "
           f"(expect about {spec['accuracy']})")

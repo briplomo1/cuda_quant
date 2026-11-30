@@ -11,8 +11,13 @@
 #include <vector>
 
 #define NBINS 2048
-#define LEVELS 128 // Using int8 quantization
-#define NCANDIDATES 1921 // i = 128 .. 2048
+// Non-negative quantization levels, set at build time: 128 for INT8 (|q| <= 127, the default),
+// 8 for INT4 (|q| <= 7; cmake -DCALIB_BITS=4). Everything below follows from it.
+#ifndef LEVELS
+#define LEVELS 128
+#endif
+#define CALIB_QMAX (LEVELS - 1)                // largest |q|
+#define NCANDIDATES (NBINS - LEVELS + 1) // cut-offs i = LEVELS .. NBINS
 
 // Percentiles to report, as fractions
 inline const std::vector<double> PERCENTILES = {0.999, 0.9999, 0.99999, 0.999999};
@@ -103,13 +108,13 @@ inline std::vector<float> cpu_smooth(const std::vector<unsigned>& hist, const st
     return smooth;
 }
 
-// MSE of cutting at bucket i (128 .. 2048), T = i * width.
+// MSE of cutting at bucket i (LEVELS .. NBINS), T = i * width.
 inline float mse_score(const std::vector<float>& smooth, float width, size_t n, int i) {
-    const float s = static_cast<float>(i) * width / 127.0f;
+    const float s = static_cast<float>(i) * width / CALIB_QMAX;
     double err = 0;
     for (int j = 0; j < NBINS; ++j) {
         const float c = (static_cast<float>(j) + 0.5f) * width;
-        const float d = c - s * std::fmin(std::round(c / s), 127.0f);
+        const float d = c - s * std::fmin(std::round(c / s), static_cast<float>(CALIB_QMAX));
         err += smooth[j] * static_cast<double>(d) * d;
     }
     return static_cast<float>(err / static_cast<double>(n));
@@ -122,25 +127,25 @@ inline std::vector<float> kl_hist(const std::vector<float>& smooth) {
     return h;
 }
 
-// KL of cutting at bucket i, on h from kl_hist. Groups come from j * 128 / i here,
+// KL of cutting at bucket i, on h from kl_hist. Groups come from j * LEVELS / i here,
 // which checks the kernel's lo/hi bounds.
 inline float kl_score(const std::vector<float>& h, int i) {
     double outliers = 0;
     for (int j = i; j < NBINS; ++j) outliers += h[j];
-    double gsum[128] = {};
-    int gnz[128] = {};
+    double gsum[LEVELS] = {};
+    int gnz[LEVELS] = {};
     for (int j = 0; j < i; ++j) {
-        gsum[j * 128 / i] += h[j];
-        gnz[j * 128 / i] += (h[j] != 0);
+        gsum[j * LEVELS / i] += h[j];
+        gnz[j * LEVELS / i] += (h[j] != 0);
     }
     double q_total = 0;
-    for (int g = 0; g < 128; ++g) q_total += gsum[g];
+    for (int g = 0; g < LEVELS; ++g) q_total += gsum[g];
     const double total = outliers + q_total;
     double sum = 0;
     for (int j = 0; j < i; ++j) {
         const double p = (h[j] + (j == i - 1 ? outliers : 0)) / total;
         if (p == 0) continue;
-        double q = h[j] != 0 ? gsum[j * 128 / i] / gnz[j * 128 / i] / q_total : 0;
+        double q = h[j] != 0 ? gsum[j * LEVELS / i] / gnz[j * LEVELS / i] / q_total : 0;
         if (q == 0) q = 1e-4;
         sum += p * std::log(p / q);
     }
@@ -149,14 +154,14 @@ inline float kl_score(const std::vector<float>& h, int i) {
 
 inline std::vector<float> cpu_mse(const std::vector<float>& smooth, float width, size_t n) {
     std::vector<float> score(NCANDIDATES);
-    for (int cand = 0; cand < NCANDIDATES; ++cand) score[cand] = mse_score(smooth, width, n, 128 + cand);
+    for (int cand = 0; cand < NCANDIDATES; ++cand) score[cand] = mse_score(smooth, width, n, LEVELS + cand);
     return score;
 }
 
 inline std::vector<float> cpu_kl(const std::vector<float>& smooth) {
     const std::vector<float> h = kl_hist(smooth);
     std::vector<float> score(NCANDIDATES);
-    for (int cand = 0; cand < NCANDIDATES; ++cand) score[cand] = kl_score(h, 128 + cand);
+    for (int cand = 0; cand < NCANDIDATES; ++cand) score[cand] = kl_score(h, LEVELS + cand);
     return score;
 }
 

@@ -1,0 +1,9 @@
+max 74.20
+mse 88.97
+kl 88.67
+p99.9 88.49
+p99.99 86.21
+p99.999 83.06
+p99.9999 78.94
+paired kl_only 364 mse_only 394 p 0.292
+kl_lower 0 of 19 layers, median kl/mse 1.430
