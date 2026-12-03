@@ -1,0 +1,3 @@
+torch_minmax 25.39 vs_ours max 25.29 ours_only 45 theirs_only 55 p 0.368 T_ours/T_theirs median 1.000 min 1.000 max 1.000
+torch_histogram 79.34 vs_ours mse 86.56 ours_only 1085 theirs_only 363 p 0.000 T_ours/T_theirs median 1.281 min 0.915 max 2.362
+nvidia_entropy 81.84 vs_ours kl 81.63 ours_only 415 theirs_only 436 p 0.493 T_ours/T_theirs median 1.001 min 0.958 max 1.089
